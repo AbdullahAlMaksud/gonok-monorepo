@@ -35,7 +35,7 @@ export function toEnglishDigits(str: string): string {
 export function formatBanglaNumber(number: number): string {
   try {
     return new Intl.NumberFormat("bn-BD").format(number);
-  } catch (e) {
+  } catch {
     // Fallback if Intl not supported or error
     return toBanglaDigits(number);
   }

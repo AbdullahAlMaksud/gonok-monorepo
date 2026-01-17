@@ -18,6 +18,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Header } from "@/src/components/common/Header";
 import { ThemedText } from "@/src/components/common/ThemedText";
 import {
   AddSubtractResultCard,
@@ -128,154 +129,154 @@ export default function DateToolScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={["top"]}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      edges={["left", "right", "bottom"]}
+    >
       {/* Header */}
-      <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.headerButton}>
-          <Ionicons
-            name="chevron-back"
-            size={24}
-            color={theme.colors.textPrimary}
-          />
-        </Pressable>
+      <Header
+        title="তারিখের ব্যবধান"
+        leftIcon={
+          <Pressable onPress={() => router.back()} style={styles.headerButton}>
+            <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
+          </Pressable>
+        }
+      />
 
-        <ThemedText weight="bold" size="lg" style={styles.headerTitle}>
-          তারিখের ব্যবধান
-        </ThemedText>
-
-        <Pressable style={styles.headerButton}>
-          <Ionicons
-            name="information-circle-outline"
-            size={24}
-            color={theme.colors.primary}
+      <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          {/* Segment Control */}
+          <SegmentControl
+            options={["ব্যবধান বের করুন", "যোগ/বিয়োগ করুন"]}
+            selectedIndex={selectedTab}
+            onSelect={(index) => {
+              setSelectedTab(index);
+              setShowDiffResult(false);
+              setShowAddSubResult(false);
+            }}
           />
-        </Pressable>
+
+          {/* Tab 0: Difference Calculator */}
+          {selectedTab === 0 && (
+            <>
+              <DateInput
+                label="শুরু করার তারিখ"
+                value={startDate}
+                onPress={() => openDatePicker("start")}
+                icon="calendar-outline"
+              />
+
+              <DateInput
+                label="শেষ করার তারিখ"
+                value={endDate}
+                onPress={() => openDatePicker("end")}
+                icon="checkbox-outline"
+              />
+
+              <View style={styles.toggleRow}>
+                <ThemedText size="md" style={styles.toggleLabel}>
+                  শেষ দিন অন্তর্ভুক্ত করুন
+                </ThemedText>
+                <Switch
+                  value={includeEndDay}
+                  onValueChange={setIncludeEndDay}
+                  trackColor={{
+                    false: theme.colors.border,
+                    true: theme.colors.primary,
+                  }}
+                  thumbColor="#FFFFFF"
+                />
+              </View>
+
+              <Pressable
+                onPress={handleCalculateDifference}
+                style={({ pressed }) =>
+                  [
+                    styles.calculateButton,
+                    pressed && styles.buttonPressed,
+                  ] as any
+                }
+              >
+                <ThemedText
+                  weight="bold"
+                  size="md"
+                  style={styles.calculateButtonText}
+                >
+                  ব্যবধান হিসাব করুন
+                </ThemedText>
+              </Pressable>
+
+              {showDiffResult && diffResult && (
+                <ResultCard result={diffResult} />
+              )}
+            </>
+          )}
+
+          {/* Tab 1: Add/Subtract Calculator */}
+          {selectedTab === 1 && (
+            <>
+              <DateInput
+                label="তারিখ নির্বাচন করুন"
+                value={baseDate}
+                onPress={() => openDatePicker("base")}
+                icon="calendar-outline"
+              />
+
+              <DurationInput
+                years={durationYears}
+                months={durationMonths}
+                days={durationDays}
+                onYearsChange={setDurationYears}
+                onMonthsChange={setDurationMonths}
+                onDaysChange={setDurationDays}
+              />
+
+              <View style={styles.toggleRow}>
+                <ThemedText size="md" style={styles.toggleLabel}>
+                  বিয়োগ করুন
+                </ThemedText>
+                <Switch
+                  value={isSubtract}
+                  onValueChange={setIsSubtract}
+                  trackColor={{
+                    false: theme.colors.border,
+                    true: theme.colors.primary,
+                  }}
+                  thumbColor="#FFFFFF"
+                />
+              </View>
+
+              <Pressable
+                onPress={handleCalculateAddSubtract}
+                style={({ pressed }) =>
+                  [
+                    styles.calculateButton,
+                    pressed && styles.buttonPressed,
+                  ] as any
+                }
+              >
+                <ThemedText
+                  weight="bold"
+                  size="md"
+                  style={styles.calculateButtonText}
+                >
+                  {isSubtract ? "বিয়োগ করুন" : "যোগ করুন"}
+                </ThemedText>
+              </Pressable>
+
+              {showAddSubResult && addSubResult && (
+                <AddSubtractResultCard
+                  result={addSubResult}
+                  operation={isSubtract ? "subtract" : "add"}
+                />
+              )}
+            </>
+          )}
+        </ScrollView>
       </View>
-
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Segment Control */}
-        <SegmentControl
-          options={["ব্যবধান বের করুন", "যোগ/বিয়োগ করুন"]}
-          selectedIndex={selectedTab}
-          onSelect={(index) => {
-            setSelectedTab(index);
-            setShowDiffResult(false);
-            setShowAddSubResult(false);
-          }}
-        />
-
-        {/* Tab 0: Difference Calculator */}
-        {selectedTab === 0 && (
-          <>
-            <DateInput
-              label="শুরু করার তারিখ"
-              value={startDate}
-              onPress={() => openDatePicker("start")}
-              icon="calendar-outline"
-            />
-
-            <DateInput
-              label="শেষ করার তারিখ"
-              value={endDate}
-              onPress={() => openDatePicker("end")}
-              icon="checkbox-outline"
-            />
-
-            <View style={styles.toggleRow}>
-              <ThemedText size="md" style={styles.toggleLabel}>
-                শেষ দিন অন্তর্ভুক্ত করুন
-              </ThemedText>
-              <Switch
-                value={includeEndDay}
-                onValueChange={setIncludeEndDay}
-                trackColor={{
-                  false: theme.colors.border,
-                  true: theme.colors.primary,
-                }}
-                thumbColor="#FFFFFF"
-              />
-            </View>
-
-            <Pressable
-              onPress={handleCalculateDifference}
-              style={({ pressed }) =>
-                [styles.calculateButton, pressed && styles.buttonPressed] as any
-              }
-            >
-              <ThemedText
-                weight="bold"
-                size="md"
-                style={styles.calculateButtonText}
-              >
-                ব্যবধান হিসাব করুন
-              </ThemedText>
-            </Pressable>
-
-            {showDiffResult && diffResult && <ResultCard result={diffResult} />}
-          </>
-        )}
-
-        {/* Tab 1: Add/Subtract Calculator */}
-        {selectedTab === 1 && (
-          <>
-            <DateInput
-              label="তারিখ নির্বাচন করুন"
-              value={baseDate}
-              onPress={() => openDatePicker("base")}
-              icon="calendar-outline"
-            />
-
-            <DurationInput
-              years={durationYears}
-              months={durationMonths}
-              days={durationDays}
-              onYearsChange={setDurationYears}
-              onMonthsChange={setDurationMonths}
-              onDaysChange={setDurationDays}
-            />
-
-            <View style={styles.toggleRow}>
-              <ThemedText size="md" style={styles.toggleLabel}>
-                বিয়োগ করুন
-              </ThemedText>
-              <Switch
-                value={isSubtract}
-                onValueChange={setIsSubtract}
-                trackColor={{
-                  false: theme.colors.border,
-                  true: theme.colors.primary,
-                }}
-                thumbColor="#FFFFFF"
-              />
-            </View>
-
-            <Pressable
-              onPress={handleCalculateAddSubtract}
-              style={({ pressed }) =>
-                [styles.calculateButton, pressed && styles.buttonPressed] as any
-              }
-            >
-              <ThemedText
-                weight="bold"
-                size="md"
-                style={styles.calculateButtonText}
-              >
-                {isSubtract ? "বিয়োগ করুন" : "যোগ করুন"}
-              </ThemedText>
-            </Pressable>
-
-            {showAddSubResult && addSubResult && (
-              <AddSubtractResultCard
-                result={addSubResult}
-                operation={isSubtract ? "subtract" : "add"}
-              />
-            )}
-          </>
-        )}
-      </ScrollView>
 
       {/* Date Picker Modal */}
       {showDatePicker && (

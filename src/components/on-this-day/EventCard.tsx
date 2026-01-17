@@ -15,7 +15,7 @@ interface EventCardProps {
 }
 
 export function EventCard({ event, index }: EventCardProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const { styles } = useStyles(stylesheet);
 
   // Alternate background colors for visual variety
   const isAlternate = index % 2 === 1;

@@ -4,21 +4,20 @@
  */
 import { useStyles } from "@/src/hooks/useStyles";
 import { UnistylesTheme } from "@/src/lib/unistyles";
-import { useRouter } from "expo-router";
 import { useState } from "react";
-import { View, ViewStyle } from "react-native";
+import { Pressable, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
   CalculatorDisplay,
-  CalculatorHeader,
   CalculatorKeypad,
 } from "@/src/components/calculator";
+import { Header } from "@/src/components/common/Header";
+import { ThemedText } from "@/src/components/common/ThemedText";
 import { useCalculatorStore } from "@/src/store/calculatorStore";
 
 export default function CalculatorScreen() {
-  const { styles } = useStyles(stylesheet);
-  const router = useRouter();
+  const { styles, theme } = useStyles(stylesheet);
   const [useBangla, setUseBangla] = useState(false);
 
   const { display, append, clear, backspace, calculate } = useCalculatorStore();
@@ -35,29 +34,43 @@ export default function CalculatorScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={["top"]}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      edges={["left", "right", "bottom"]}
+    >
       {/* Header */}
-      <CalculatorHeader
-        useBangla={useBangla}
-        onToggleLanguage={setUseBangla}
-        onCalendarPress={() => router.push("/")}
+      <Header
+        title="ক্যালকুলেটর"
+        leftIcon={
+          <Pressable
+            onPress={() => setUseBangla(!useBangla)}
+            style={{ padding: 8 }}
+          >
+            <ThemedText weight="bold" style={{ color: "#FFFFFF" }}>
+              {useBangla ? "EN" : "BN"}
+            </ThemedText>
+          </Pressable>
+        }
       />
 
-      {/* Display Area - Fixed height, not flexible */}
-      <View style={styles.displayArea}>
-        <CalculatorDisplay result={display || "0"} useBangla={useBangla} />
+      {/* Content */}
+      <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
+        {/* Display Area - Fixed height, not flexible */}
+        <View style={styles.displayArea}>
+          <CalculatorDisplay result={display || "0"} useBangla={useBangla} />
+        </View>
+
+        {/* Keypad */}
+        <CalculatorKeypad
+          onNumberPress={append}
+          onOperatorPress={append}
+          onClear={clear}
+          onBackspace={backspace}
+          onPercent={handlePercent}
+          onEquals={calculate}
+          useBangla={useBangla}
+        />
       </View>
-
-      {/* Keypad */}
-      <CalculatorKeypad
-        onNumberPress={append}
-        onOperatorPress={append}
-        onClear={clear}
-        onBackspace={backspace}
-        onPercent={handlePercent}
-        onEquals={calculate}
-        useBangla={useBangla}
-      />
     </SafeAreaView>
   );
 }

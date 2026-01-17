@@ -18,7 +18,7 @@ export function SegmentControl({
   selectedIndex,
   onSelect,
 }: SegmentControlProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const { styles } = useStyles(stylesheet);
 
   return (
     <View style={styles.container}>

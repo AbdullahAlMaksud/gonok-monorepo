@@ -27,7 +27,7 @@ export function DayCell({
   isHoliday,
   onPress,
 }: DayCellProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const { styles } = useStyles(stylesheet);
 
   const isHighlighted = isToday || isSelected;
 
@@ -86,18 +86,18 @@ const stylesheet = (theme: UnistylesTheme) => ({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    paddingVertical: theme.spacing[2],
-    minHeight: 56,
+    paddingVertical: theme.spacing[1],
+    minHeight: 44,
   } as ViewStyle,
   pressed: {
     opacity: 0.7,
   } as ViewStyle,
   banglaContainer: {
-    width: 36,
-    height: 36,
+    width: 32,
+    height: 32,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 18,
+    borderRadius: 16,
   } as ViewStyle,
   highlightedCircle: {
     backgroundColor: theme.colors.primary,

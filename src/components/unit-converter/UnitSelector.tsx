@@ -31,7 +31,7 @@ export function UnitSelector({
   selectedId,
   onSelect,
 }: UnitSelectorProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const { styles } = useStyles(stylesheet);
   const [modalVisible, setModalVisible] = useState(false);
 
   const selectedUnit = units.find((u) => u.id === selectedId);

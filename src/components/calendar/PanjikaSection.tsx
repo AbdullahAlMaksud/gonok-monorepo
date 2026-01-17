@@ -25,7 +25,7 @@ interface PanjikaSectionProps {
 
 export function PanjikaSection({ onDetailPress }: PanjikaSectionProps) {
   const { styles, theme } = useStyles(stylesheet);
-  const { data, isLoading, isOffline, isFromCache, refresh } = usePanjika();
+  const { data, isLoading, isOffline, isFromCache } = usePanjika();
   const [showDisclaimer, setShowDisclaimer] = useState(false);
 
   // Format upcoming holiday date

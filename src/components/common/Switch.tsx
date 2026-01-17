@@ -14,7 +14,7 @@ interface SwitchProps {
 }
 
 export function Switch({ value, onValueChange, style }: SwitchProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const { styles } = useStyles(stylesheet);
   const translateX = useRef(new Animated.Value(value ? 20 : 2)).current;
 
   useEffect(() => {

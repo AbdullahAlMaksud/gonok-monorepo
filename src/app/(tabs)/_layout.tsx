@@ -27,9 +27,11 @@ export default function TabLayout() {
           backgroundColor: theme.colors.tabBarBackground,
           borderTopColor: theme.colors.tabBarBorder,
           borderTopWidth: 1,
-          paddingTop: theme.spacing[1],
+          borderTopLeftRadius: 20,
+          borderTopRightRadius: 20,
+          paddingTop: theme.spacing[2],
           paddingBottom: theme.spacing[2],
-          height: 64,
+          height: 90,
         },
         tabBarActiveTintColor: theme.colors.tabActive,
         tabBarInactiveTintColor: theme.colors.tabInactive,
@@ -46,6 +48,15 @@ export default function TabLayout() {
           title: "হোম",
           tabBarIcon: ({ color, size }) => (
             <TabIcon name="home" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="calendar"
+        options={{
+          title: "পঞ্জিকা",
+          tabBarIcon: ({ color, size }) => (
+            <TabIcon name="calendar-outline" color={color} size={size} />
           ),
         }}
       />
@@ -73,15 +84,6 @@ export default function TabLayout() {
           title: "ইউনিট",
           tabBarIcon: ({ color, size }) => (
             <TabIcon name="swap-horizontal" color={color} size={size} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="settings"
-        options={{
-          title: "সেটিং",
-          tabBarIcon: ({ color, size }) => (
-            <TabIcon name="settings" color={color} size={size} />
           ),
         }}
       />

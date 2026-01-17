@@ -6,8 +6,6 @@ import { useStyles } from "@/src/hooks/useStyles";
 import { UnistylesTheme } from "@/src/lib/unistyles";
 import { View, ViewProps, ViewStyle } from "react-native";
 
-type BackgroundVariant = "background" | "surface" | "card" | "transparent";
-
 interface ThemedViewProps extends ViewProps {
   variant?: "background" | "surface" | "card";
   /** Fill available space */

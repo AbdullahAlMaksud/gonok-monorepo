@@ -2,6 +2,7 @@
  * Unit Converter Screen
  * Complete unit conversion - Bangla focused
  */
+import { Header } from "@/src/components/common/Header";
 import { useStyles } from "@/src/hooks/useStyles";
 import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
@@ -10,7 +11,6 @@ import * as React from "react";
 import { Pressable, TextStyle, View, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { ThemedText } from "@/src/components/common/ThemedText";
 import {
   NumericKeypad,
   SwapButton,
@@ -180,68 +180,63 @@ export default function UnitConverterScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.container} edges={["top"]}>
+    <SafeAreaView
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
+      edges={["left", "right", "bottom"]}
+    >
       {/* Header */}
-      <View style={styles.header}>
-        <Pressable onPress={() => router.push("/")} style={styles.headerButton}>
-          <Ionicons
-            name="chevron-back"
-            size={24}
-            color={theme.colors.textPrimary}
-          />
-        </Pressable>
-
-        <ThemedText weight="bold" size="lg" style={styles.headerTitle}>
-          ইউনিট রূপান্তরকারী
-        </ThemedText>
-
-        <Pressable style={styles.headerButton}>
-          <Ionicons
-            name="time-outline"
-            size={24}
-            color={theme.colors.textSecondary}
-          />
-        </Pressable>
-      </View>
-
-      {/* Category Tabs */}
-      <UnitTabBar
-        categories={allCategories}
-        selectedId={selectedCategory}
-        onSelect={handleCategoryChange}
+      <Header
+        title="ইউনিট রূপান্তরকারী"
+        leftIcon={
+          <Pressable
+            onPress={() => router.push("/")}
+            style={styles.headerButton}
+          >
+            <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
+          </Pressable>
+        }
       />
 
-      {/* Converter Body */}
-      <View style={styles.body}>
-        {/* Input Card */}
-        <UnitInputCard
-          label="ইনপুট মান"
-          value={inputValue}
-          units={units}
-          selectedUnitId={fromUnitId}
-          onUnitChange={setFromUnitId}
+      <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
+        {/* Category Tabs */}
+        <UnitTabBar
+          categories={allCategories}
+          selectedId={selectedCategory}
+          onSelect={handleCategoryChange}
         />
 
-        {/* Swap Button */}
-        <SwapButton onPress={handleSwap} />
+        {/* Converter Body */}
+        <View style={styles.body}>
+          {/* Input Card */}
+          <UnitInputCard
+            label="ইনপুট মান"
+            value={inputValue}
+            units={units}
+            selectedUnitId={fromUnitId}
+            onUnitChange={setFromUnitId}
+          />
 
-        {/* Result Card */}
-        <UnitResultCard
-          value={result}
-          units={units}
-          selectedUnitId={toUnitId}
-          onUnitChange={setToUnitId}
-          conversionHint={conversionHint}
+          {/* Swap Button */}
+          <SwapButton onPress={handleSwap} />
+
+          {/* Result Card */}
+          <UnitResultCard
+            value={result}
+            units={units}
+            selectedUnitId={toUnitId}
+            onUnitChange={setToUnitId}
+            conversionHint={conversionHint}
+          />
+        </View>
+
+        {/* Numeric Keypad */}
+        <NumericKeypad
+          onDigitPress={handleDigitPress}
+          onDecimalPress={handleDecimalPress}
+          onBackspacePress={handleBackspacePress}
+          useBangla={true}
         />
       </View>
-
-      {/* Numeric Keypad */}
-      <NumericKeypad
-        onDigitPress={handleDigitPress}
-        onDecimalPress={handleDecimalPress}
-        onBackspacePress={handleBackspacePress}
-        useBangla={true}
-      />
     </SafeAreaView>
   );
 }

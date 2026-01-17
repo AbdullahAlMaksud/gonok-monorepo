@@ -83,7 +83,7 @@ function getUpcomingHoliday(
 // Calculate Tithi end time (approximate)
 function getTithiEndTime(): string {
   // This is a placeholder - actual calculation requires more complex astronomy
-  const now = new Date();
+  // Placeholder - actual calculation requires complex astronomy
   const hours = 18 + Math.floor(Math.random() * 4); // Random between 18-22
   const mins = Math.floor(Math.random() * 60);
   return formatTimeBangla(hours, mins);

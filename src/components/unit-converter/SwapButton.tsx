@@ -12,7 +12,7 @@ interface SwapButtonProps {
 }
 
 export function SwapButton({ onPress }: SwapButtonProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const { styles } = useStyles(stylesheet);
 
   return (
     <Pressable

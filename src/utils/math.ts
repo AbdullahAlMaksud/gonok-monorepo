@@ -16,12 +16,12 @@ export function evaluateExpression(expression: string): number {
     if (!sanitized) return 0;
 
     // Using Function constructor for evaluation (safe for offline calc)
-    // eslint-disable-next-line
+
     const result = new Function(`return ${sanitized}`)();
 
     if (!isFinite(result) || isNaN(result)) return NaN;
     return result;
-  } catch (e) {
+  } catch {
     return NaN;
   }
 }

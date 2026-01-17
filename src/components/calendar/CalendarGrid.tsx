@@ -39,7 +39,7 @@ export function CalendarGrid({
   onDayPress,
   selectedDate,
 }: CalendarGridProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const { styles } = useStyles(stylesheet);
 
   // Group days into weeks (Saturday-first)
   const weeks: ((typeof days)[0] | null)[][] = [];
