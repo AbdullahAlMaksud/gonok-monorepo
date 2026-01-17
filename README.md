@@ -1,50 +1,94 @@
-# Welcome to your Expo app 👋
+# Gonok (গণক)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Gonok is a versatile utility application designed to simplify your daily calculations and date-related queries. Built with **React Native** and **Expo**, it offers a suite of powerful tools wrapped in a clean, modern, and user-friendly interface.
 
-## Get started
+"Gonok" (Bengali: গণক) translates to "Calculator" or "Fortune Teller", reflecting the app's capability to crunch numbers and navigate time.
 
-1. Install dependencies
+## 🚀 Features
 
-   ```bash
-   npm install
-   ```
+### 🧮 Advanced Calculator
 
-2. Start the app
+A robust calculator for your everyday mathematical needs.
 
-   ```bash
-   npx expo start
-   ```
+### 📅 Date Tools
 
-In the output, you'll find options to open the app in a
+Comprehensive tools for date manipulation and analysis:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- **Age Calculator**: Calculate precise age from a date of birth.
+- **Date Difference**: Find the duration between two dates.
+- **On This Day**: Discover historical events that happened on today's date.
+- **Calendar**: A feature-rich calendar view.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 📏 Unit Converter
 
-## Get a fresh project
+A powerful unit converter supporting various categories, making conversions effortless.
 
-When you're ready, run:
+### ⚙️ Customizable Settings
+
+Personalize your experience with theme settings and other configurations.
+
+## 🛠 Tech Stack
+
+- **Framework**: [React Native](https://reactnative.dev/) with [Expo](https://expo.dev/) (SDK 54)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **State Management**: [Zustand](https://github.com/pmndrs/zustand)
+- **Date Handling**: [Day.js](https://day.js.org/)
+- **Animations**: [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)
+- **Navigation**: [Expo Router](https://docs.expo.dev/router/introduction/)
+- **Package Manager**: [Bun](https://bun.sh/)
+
+## 📱 Getting Started
+
+Follow these steps to set up the project locally.
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/)
+- [Bun](https://bun.sh/) (Recommended) or npm/yarn
+- [Expo CLI](https://docs.expo.dev/get-started/installation/)
+
+### Installation
+
+1.  **Clone the repository**
+
+    ```bash
+    git clone https://github.com/your-username/Gonok.git
+    cd Gonok
+    ```
+
+2.  **Install dependencies**
+    ```bash
+    bun install
+    # or
+    npm install
+    ```
+
+### Running the App
+
+Start the development server:
 
 ```bash
-npm run reset-project
+bun start
+# or
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+- **Android**: Press `a` in the terminal or scan the QR code with the Expo Go app.
+- **iOS**: Press `i` in the terminal (Mac only) or scan the QR code with the Expo Go app.
+- **Web**: Press `w` in the terminal.
 
-## Learn more
+## 📦 Building
 
-To learn more about developing your project with Expo, look at the following resources:
+To create a production build (APK/AAB):
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+eas build --platform android --profile preview
+```
 
-## Join the community
+## 🤝 Contributing
 
-Join our community of developers creating universal apps.
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).

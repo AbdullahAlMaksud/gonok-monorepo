@@ -1,0 +1,336 @@
+/**
+ * Date Tool Screen
+ * তারিখের ব্যবধান - Date Difference & Add/Subtract Calculator
+ */
+import { useStyles } from "@/src/hooks/useStyles";
+import { UnistylesTheme } from "@/src/lib/unistyles";
+import { Ionicons } from "@expo/vector-icons";
+import DateTimePicker from "@react-native-community/datetimepicker";
+import { useRouter } from "expo-router";
+import { useState } from "react";
+import {
+  Pressable,
+  ScrollView,
+  Switch,
+  TextStyle,
+  View,
+  ViewStyle,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { ThemedText } from "@/src/components/common/ThemedText";
+import {
+  AddSubtractResultCard,
+  DateInput,
+  DurationInput,
+  ResultCard,
+  SegmentControl,
+} from "@/src/components/date-tool";
+import {
+  addSubtractFromDate,
+  calculateDateDifference,
+  DateAddSubtractResult,
+  DateDifferenceResult,
+} from "@/src/utils/dateCalculations";
+
+export default function DateToolScreen() {
+  const { styles, theme } = useStyles(stylesheet);
+  const router = useRouter();
+
+  // Tab state
+  const [selectedTab, setSelectedTab] = useState(0);
+
+  // ===== Difference Calculator State =====
+  const [startDate, setStartDate] = useState(new Date());
+  const [endDate, setEndDate] = useState(() => {
+    const date = new Date();
+    date.setMonth(date.getMonth() + 2);
+    date.setDate(date.getDate() + 16);
+    return date;
+  });
+  const [includeEndDay, setIncludeEndDay] = useState(true);
+  const [showDiffResult, setShowDiffResult] = useState(false);
+  const [diffResult, setDiffResult] = useState<DateDifferenceResult | null>(
+    null,
+  );
+
+  // ===== Add/Subtract Calculator State =====
+  const [baseDate, setBaseDate] = useState(new Date());
+  const [durationYears, setDurationYears] = useState("");
+  const [durationMonths, setDurationMonths] = useState("");
+  const [durationDays, setDurationDays] = useState("");
+  const [isSubtract, setIsSubtract] = useState(false);
+  const [showAddSubResult, setShowAddSubResult] = useState(false);
+  const [addSubResult, setAddSubResult] =
+    useState<DateAddSubtractResult | null>(null);
+
+  // Date picker state
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [activeDateField, setActiveDateField] = useState<
+    "start" | "end" | "base"
+  >("start");
+
+  // Calculate difference
+  const handleCalculateDifference = () => {
+    const result = calculateDateDifference(startDate, endDate, includeEndDay);
+    setDiffResult(result);
+    setShowDiffResult(true);
+  };
+
+  // Calculate add/subtract
+  const handleCalculateAddSubtract = () => {
+    const years = parseInt(durationYears) || 0;
+    const months = parseInt(durationMonths) || 0;
+    const days = parseInt(durationDays) || 0;
+
+    const result = addSubtractFromDate(
+      baseDate,
+      years,
+      months,
+      days,
+      isSubtract,
+    );
+    setAddSubResult(result);
+    setShowAddSubResult(true);
+  };
+
+  // Handle date picker
+  const openDatePicker = (field: "start" | "end" | "base") => {
+    setActiveDateField(field);
+    setShowDatePicker(true);
+  };
+
+  const handleDateChange = (event: any, selectedDate?: Date) => {
+    setShowDatePicker(false);
+    if (selectedDate) {
+      if (activeDateField === "start") {
+        setStartDate(selectedDate);
+        setShowDiffResult(false);
+      } else if (activeDateField === "end") {
+        setEndDate(selectedDate);
+        setShowDiffResult(false);
+      } else {
+        setBaseDate(selectedDate);
+        setShowAddSubResult(false);
+      }
+    }
+  };
+
+  const getActiveDateValue = () => {
+    switch (activeDateField) {
+      case "start":
+        return startDate;
+      case "end":
+        return endDate;
+      case "base":
+        return baseDate;
+    }
+  };
+
+  return (
+    <SafeAreaView style={styles.container} edges={["top"]}>
+      {/* Header */}
+      <View style={styles.header}>
+        <Pressable onPress={() => router.back()} style={styles.headerButton}>
+          <Ionicons
+            name="chevron-back"
+            size={24}
+            color={theme.colors.textPrimary}
+          />
+        </Pressable>
+
+        <ThemedText weight="bold" size="lg" style={styles.headerTitle}>
+          তারিখের ব্যবধান
+        </ThemedText>
+
+        <Pressable style={styles.headerButton}>
+          <Ionicons
+            name="information-circle-outline"
+            size={24}
+            color={theme.colors.primary}
+          />
+        </Pressable>
+      </View>
+
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        {/* Segment Control */}
+        <SegmentControl
+          options={["ব্যবধান বের করুন", "যোগ/বিয়োগ করুন"]}
+          selectedIndex={selectedTab}
+          onSelect={(index) => {
+            setSelectedTab(index);
+            setShowDiffResult(false);
+            setShowAddSubResult(false);
+          }}
+        />
+
+        {/* Tab 0: Difference Calculator */}
+        {selectedTab === 0 && (
+          <>
+            <DateInput
+              label="শুরু করার তারিখ"
+              value={startDate}
+              onPress={() => openDatePicker("start")}
+              icon="calendar-outline"
+            />
+
+            <DateInput
+              label="শেষ করার তারিখ"
+              value={endDate}
+              onPress={() => openDatePicker("end")}
+              icon="checkbox-outline"
+            />
+
+            <View style={styles.toggleRow}>
+              <ThemedText size="md" style={styles.toggleLabel}>
+                শেষ দিন অন্তর্ভুক্ত করুন
+              </ThemedText>
+              <Switch
+                value={includeEndDay}
+                onValueChange={setIncludeEndDay}
+                trackColor={{
+                  false: theme.colors.border,
+                  true: theme.colors.primary,
+                }}
+                thumbColor="#FFFFFF"
+              />
+            </View>
+
+            <Pressable
+              onPress={handleCalculateDifference}
+              style={({ pressed }) =>
+                [styles.calculateButton, pressed && styles.buttonPressed] as any
+              }
+            >
+              <ThemedText
+                weight="bold"
+                size="md"
+                style={styles.calculateButtonText}
+              >
+                ব্যবধান হিসাব করুন
+              </ThemedText>
+            </Pressable>
+
+            {showDiffResult && diffResult && <ResultCard result={diffResult} />}
+          </>
+        )}
+
+        {/* Tab 1: Add/Subtract Calculator */}
+        {selectedTab === 1 && (
+          <>
+            <DateInput
+              label="তারিখ নির্বাচন করুন"
+              value={baseDate}
+              onPress={() => openDatePicker("base")}
+              icon="calendar-outline"
+            />
+
+            <DurationInput
+              years={durationYears}
+              months={durationMonths}
+              days={durationDays}
+              onYearsChange={setDurationYears}
+              onMonthsChange={setDurationMonths}
+              onDaysChange={setDurationDays}
+            />
+
+            <View style={styles.toggleRow}>
+              <ThemedText size="md" style={styles.toggleLabel}>
+                বিয়োগ করুন
+              </ThemedText>
+              <Switch
+                value={isSubtract}
+                onValueChange={setIsSubtract}
+                trackColor={{
+                  false: theme.colors.border,
+                  true: theme.colors.primary,
+                }}
+                thumbColor="#FFFFFF"
+              />
+            </View>
+
+            <Pressable
+              onPress={handleCalculateAddSubtract}
+              style={({ pressed }) =>
+                [styles.calculateButton, pressed && styles.buttonPressed] as any
+              }
+            >
+              <ThemedText
+                weight="bold"
+                size="md"
+                style={styles.calculateButtonText}
+              >
+                {isSubtract ? "বিয়োগ করুন" : "যোগ করুন"}
+              </ThemedText>
+            </Pressable>
+
+            {showAddSubResult && addSubResult && (
+              <AddSubtractResultCard
+                result={addSubResult}
+                operation={isSubtract ? "subtract" : "add"}
+              />
+            )}
+          </>
+        )}
+      </ScrollView>
+
+      {/* Date Picker Modal */}
+      {showDatePicker && (
+        <DateTimePicker
+          value={getActiveDateValue()}
+          mode="date"
+          display="default"
+          onChange={handleDateChange}
+        />
+      )}
+    </SafeAreaView>
+  );
+}
+
+const stylesheet = (theme: UnistylesTheme) => ({
+  container: {
+    flex: 1,
+    backgroundColor: theme.colors.background,
+  } as ViewStyle,
+  header: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: theme.spacing[2],
+    paddingVertical: theme.spacing[3],
+  } as ViewStyle,
+  headerButton: {
+    padding: theme.spacing[2],
+  } as ViewStyle,
+  headerTitle: {
+    color: theme.colors.textPrimary,
+  } as TextStyle,
+  scrollContent: {
+    paddingHorizontal: theme.spacing[4],
+    paddingBottom: theme.spacing[20],
+  } as ViewStyle,
+  toggleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: theme.spacing[5],
+  } as ViewStyle,
+  toggleLabel: {
+    color: theme.colors.textPrimary,
+  } as TextStyle,
+  calculateButton: {
+    backgroundColor: theme.colors.primary,
+    borderRadius: theme.radius.lg,
+    paddingVertical: theme.spacing[4],
+    alignItems: "center",
+  } as ViewStyle,
+  buttonPressed: {
+    opacity: 0.8,
+  } as ViewStyle,
+  calculateButtonText: {
+    color: "#FFFFFF",
+  } as TextStyle,
+});

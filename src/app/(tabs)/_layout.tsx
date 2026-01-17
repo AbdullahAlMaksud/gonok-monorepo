@@ -1,0 +1,90 @@
+/**
+ * Tab Navigation Layout
+ * Bottom tab bar with 5 tabs: Calendar, Calculator, Date Tool, Unit Converter, Settings
+ */
+import { useTheme } from "@/src/lib/ThemeProvider";
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
+
+type TabIconProps = {
+  name: keyof typeof Ionicons.glyphMap;
+  color: string;
+  size: number;
+};
+
+function TabIcon({ name, color, size }: TabIconProps) {
+  return <Ionicons name={name} size={size} color={color} />;
+}
+
+export default function TabLayout() {
+  const { theme } = useTheme();
+
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarStyle: {
+          backgroundColor: theme.colors.tabBarBackground,
+          borderTopColor: theme.colors.tabBarBorder,
+          borderTopWidth: 1,
+          paddingTop: theme.spacing[1],
+          paddingBottom: theme.spacing[2],
+          height: 64,
+        },
+        tabBarActiveTintColor: theme.colors.tabActive,
+        tabBarInactiveTintColor: theme.colors.tabInactive,
+        tabBarLabelStyle: {
+          fontFamily: theme.fonts.medium,
+          fontSize: theme.fontSizes.xs,
+          marginTop: theme.spacing[0.5],
+        },
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: "হোম",
+          tabBarIcon: ({ color, size }) => (
+            <TabIcon name="home" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="calculator"
+        options={{
+          title: "ক্যালকুলেটর",
+          tabBarIcon: ({ color, size }) => (
+            <TabIcon name="calculator" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="date-tool"
+        options={{
+          title: "তারিখ",
+          tabBarIcon: ({ color, size }) => (
+            <TabIcon name="calendar" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="unit-converter"
+        options={{
+          title: "ইউনিট",
+          tabBarIcon: ({ color, size }) => (
+            <TabIcon name="swap-horizontal" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: "সেটিং",
+          tabBarIcon: ({ color, size }) => (
+            <TabIcon name="settings" color={color} size={size} />
+          ),
+        }}
+      />
+    </Tabs>
+  );
+}
