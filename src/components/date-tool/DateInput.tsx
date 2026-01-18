@@ -2,11 +2,10 @@
  * Date Input Component
  * Tappable date field with icon
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { formatDateBangla } from "@/src/utils/dateCalculations";
 import { Ionicons } from "@expo/vector-icons";
-import { Pressable, TextStyle, View, ViewStyle } from "react-native";
+import { Pressable, View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface DateInputProps {
@@ -22,7 +21,7 @@ export function DateInput({
   onPress,
   icon = "calendar-outline",
 }: DateInputProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   return (
     <View style={styles.container}>
@@ -51,14 +50,14 @@ export function DateInput({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     marginBottom: theme.spacing[4],
-  } as ViewStyle,
+  },
   label: {
     color: theme.colors.textSecondary,
     marginBottom: theme.spacing[2],
-  } as TextStyle,
+  },
   inputContainer: {
     flexDirection: "row",
     alignItems: "center",
@@ -67,15 +66,15 @@ const stylesheet = (theme: UnistylesTheme) => ({
     paddingHorizontal: theme.spacing[4],
     paddingVertical: theme.spacing[4],
     ...theme.shadows.xs,
-  } as ViewStyle,
+  },
   pressed: {
     opacity: 0.8,
-  } as ViewStyle,
+  },
   iconContainer: {
     marginRight: theme.spacing[3],
-  } as ViewStyle,
+  },
   dateText: {
     flex: 1,
     color: theme.colors.textPrimary,
-  } as TextStyle,
-});
+  },
+}));

@@ -2,20 +2,11 @@
  * Date Tool Screen
  * তারিখের ব্যবধান - Date Difference & Add/Subtract Calculator
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  Switch,
-  TextStyle,
-  View,
-  ViewStyle,
-} from "react-native";
+import { Pressable, ScrollView, Switch, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Header } from "@/src/components/common/Header";
@@ -33,9 +24,10 @@ import {
   DateAddSubtractResult,
   DateDifferenceResult,
 } from "@/src/utils/dateCalculations";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 export default function DateToolScreen() {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
   const router = useRouter();
 
   // Tab state
@@ -291,47 +283,47 @@ export default function DateToolScreen() {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
-  } as ViewStyle,
+  },
   header: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: theme.spacing[2],
     paddingVertical: theme.spacing[3],
-  } as ViewStyle,
+  },
   headerButton: {
     padding: theme.spacing[2],
-  } as ViewStyle,
+  },
   headerTitle: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   scrollContent: {
     paddingHorizontal: theme.spacing[4],
     paddingBottom: theme.spacing[20],
-  } as ViewStyle,
+  },
   toggleRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: theme.spacing[5],
-  } as ViewStyle,
+  },
   toggleLabel: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   calculateButton: {
     backgroundColor: theme.colors.primary,
     borderRadius: theme.radius.lg,
     paddingVertical: theme.spacing[4],
     alignItems: "center",
-  } as ViewStyle,
+  },
   buttonPressed: {
     opacity: 0.8,
-  } as ViewStyle,
+  },
   calculateButtonText: {
     color: "#FFFFFF",
-  } as TextStyle,
-});
+  },
+}));

@@ -2,10 +2,9 @@
  * Panjika Card Component
  * Individual info card for tithi, sunrise, holidays etc.
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
-import { Pressable, TextStyle, View, ViewStyle } from "react-native";
+import { Pressable, View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface PanjikaCardProps {
@@ -23,7 +22,7 @@ export function PanjikaCard({
   subtitle,
   onPress,
 }: PanjikaCardProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   return (
     <Pressable
@@ -56,7 +55,7 @@ export function PanjikaCard({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flexDirection: "row",
     alignItems: "center",
@@ -65,10 +64,10 @@ const stylesheet = (theme: UnistylesTheme) => ({
     padding: theme.spacing[4],
     marginBottom: theme.spacing[3],
     ...theme.shadows.sm,
-  } as ViewStyle,
+  },
   pressed: {
     opacity: 0.8,
-  } as ViewStyle,
+  },
   iconContainer: {
     width: 48,
     height: 48,
@@ -76,15 +75,15 @@ const stylesheet = (theme: UnistylesTheme) => ({
     alignItems: "center",
     justifyContent: "center",
     marginRight: theme.spacing[3],
-  } as ViewStyle,
+  },
   content: {
     flex: 1,
     gap: 2,
-  } as ViewStyle,
+  },
   title: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   subtitle: {
     color: theme.colors.textSecondary,
-  } as TextStyle,
-});
+  },
+}));

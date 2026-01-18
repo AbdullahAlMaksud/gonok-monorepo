@@ -2,11 +2,10 @@
  * Unit Input Card Component
  * Compact input card with unit selector
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { toBanglaDigits } from "@/src/utils/banglaDate";
 import { Ionicons } from "@expo/vector-icons";
-import { TextStyle, View, ViewStyle } from "react-native";
+import { View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 import { UnitSelector } from "./UnitSelector";
 
@@ -43,7 +42,7 @@ export function UnitInputCard({
   selectedUnitId,
   onUnitChange,
 }: UnitInputCardProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   const selectedUnit = units.find((u) => u.id === selectedUnitId);
 
@@ -79,40 +78,40 @@ export function UnitInputCard({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     backgroundColor: theme.colors.card,
     borderRadius: theme.radius.lg,
     padding: theme.spacing[3],
     ...theme.shadows.sm,
-  } as ViewStyle,
+  },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: theme.spacing[1],
-  } as ViewStyle,
+  },
   label: {
     color: theme.colors.textMuted,
     textTransform: "uppercase",
     letterSpacing: 1,
-  } as TextStyle,
+  },
   valueRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-end",
-  } as ViewStyle,
+  },
   value: {
     fontSize: 28,
     color: theme.colors.textPrimary,
     lineHeight: 34,
-  } as TextStyle,
+  },
   symbolContainer: {
     flexDirection: "row",
     alignItems: "center",
     gap: theme.spacing[1],
-  } as ViewStyle,
+  },
   symbol: {
     color: theme.colors.primary,
-  } as TextStyle,
-});
+  },
+}));

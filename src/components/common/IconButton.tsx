@@ -2,10 +2,9 @@
  * IconButton Component
  * Icon-only button for actions
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, PressableProps, ViewStyle } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 type IconButtonVariant = "primary" | "secondary" | "outline" | "ghost";
 
@@ -25,7 +24,7 @@ export function IconButton({
   style,
   ...props
 }: IconButtonProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   const iconColor =
     color ||
@@ -52,28 +51,28 @@ export function IconButton({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   base: {
     padding: theme.spacing[2],
     borderRadius: theme.radius.full,
     alignItems: "center",
     justifyContent: "center",
-  } as ViewStyle,
+  },
   variant_primary: {
     backgroundColor: theme.colors.primary,
-  } as ViewStyle,
+  },
   variant_secondary: {
     backgroundColor: theme.colors.primarySoft,
-  } as ViewStyle,
+  },
   variant_outline: {
     borderWidth: 1,
     borderColor: theme.colors.border,
-  } as ViewStyle,
+  },
   variant_ghost: {
     backgroundColor: "transparent",
-  } as ViewStyle,
+  },
   pressed: {
     opacity: 0.7,
-    backgroundColor: theme.colors.black10 || "rgba(0,0,0,0.1)",
-  } as ViewStyle,
-});
+    backgroundColor: "rgba(0,0,0,0.1)",
+  },
+}));

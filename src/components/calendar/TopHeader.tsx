@@ -2,11 +2,10 @@
  * Top Header Component
  * Shows calendar icon, Bangla month/year, English date, search and Today button
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { toBanglaDigits } from "@/src/utils/banglaDate";
 import { Ionicons } from "@expo/vector-icons";
-import { Pressable, TextStyle, View, ViewStyle } from "react-native";
+import { Pressable, View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface TopHeaderProps {
@@ -26,7 +25,7 @@ export function TopHeader({
   onTodayPress,
   onSearchPress,
 }: TopHeaderProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   return (
     <View style={styles.container}>
@@ -66,7 +65,7 @@ export function TopHeader({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flexDirection: "row",
     alignItems: "center",
@@ -74,12 +73,12 @@ const stylesheet = (theme: UnistylesTheme) => ({
     paddingHorizontal: theme.spacing[4],
     paddingVertical: theme.spacing[3],
     backgroundColor: theme.colors.background,
-  } as ViewStyle,
+  },
   leftSection: {
     flexDirection: "row",
     alignItems: "center",
     gap: theme.spacing[3],
-  } as ViewStyle,
+  },
   iconContainer: {
     width: 44,
     height: 44,
@@ -87,31 +86,31 @@ const stylesheet = (theme: UnistylesTheme) => ({
     backgroundColor: theme.colors.primary,
     alignItems: "center",
     justifyContent: "center",
-  } as ViewStyle,
+  },
   dateInfo: {
     gap: 2,
-  } as ViewStyle,
+  },
   banglaDate: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   englishDate: {
     color: theme.colors.textSecondary,
-  } as TextStyle,
+  },
   rightSection: {
     flexDirection: "row",
     alignItems: "center",
     gap: theme.spacing[3],
-  } as ViewStyle,
+  },
   searchButton: {
     padding: theme.spacing[2],
-  } as ViewStyle,
+  },
   todayButton: {
     backgroundColor: theme.colors.primary,
     paddingHorizontal: theme.spacing[4],
     paddingVertical: theme.spacing[2],
     borderRadius: theme.radius.full,
-  } as ViewStyle,
+  },
   todayText: {
     color: "#FFFFFF",
-  } as TextStyle,
-});
+  },
+}));

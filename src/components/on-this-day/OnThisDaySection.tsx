@@ -3,23 +3,16 @@
  * Displays historical events section on home screen
  */
 import { useOnThisDayEvents } from "@/src/hooks/useOnThisDayEvents";
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { toBanglaDigits } from "@/src/utils/banglaDate";
 import { Ionicons } from "@expo/vector-icons";
-import {
-  ActivityIndicator,
-  Pressable,
-  TextStyle,
-  View,
-  ViewStyle,
-} from "react-native";
+import { ActivityIndicator, Pressable, View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 import { EventCard } from "./EventCard";
 import { OfflinePlaceholder } from "./OfflinePlaceholder";
 
 export function OnThisDaySection() {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
   const { events, isLoading, error, isOffline, retry } = useOnThisDayEvents();
 
   // Format today's date in Bangla
@@ -111,7 +104,7 @@ export function OnThisDaySection() {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     marginHorizontal: theme.spacing[4],
     marginTop: theme.spacing[4],
@@ -119,73 +112,73 @@ const stylesheet = (theme: UnistylesTheme) => ({
     borderRadius: theme.radius.xl,
     padding: theme.spacing[4],
     ...theme.shadows.md,
-  } as ViewStyle,
+  },
   header: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: theme.spacing[2],
-  } as ViewStyle,
+  },
   headerLeft: {
     flexDirection: "row",
     alignItems: "center",
     gap: theme.spacing[2],
-  } as ViewStyle,
+  },
   title: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   infoButton: {
     padding: theme.spacing[1],
-  } as ViewStyle,
+  },
   dateContainer: {
     marginBottom: theme.spacing[3],
-  } as ViewStyle,
+  },
   dateText: {
     color: theme.colors.textSecondary,
-  } as TextStyle,
+  },
   loadingContainer: {
     alignItems: "center",
     paddingVertical: theme.spacing[6],
-  } as ViewStyle,
+  },
   loadingText: {
     color: theme.colors.textMuted,
     marginTop: theme.spacing[2],
-  } as TextStyle,
+  },
   errorContainer: {
     alignItems: "center",
     paddingVertical: theme.spacing[4],
-  } as ViewStyle,
+  },
   errorText: {
     color: theme.colors.textSecondary,
     textAlign: "center",
     marginTop: theme.spacing[2],
-  } as TextStyle,
+  },
   retrySmall: {
     marginTop: theme.spacing[2],
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[1],
     backgroundColor: theme.colors.surface,
     borderRadius: theme.radius.full,
-  } as ViewStyle,
+  },
   retrySmallText: {
     color: theme.colors.primary,
-  } as TextStyle,
+  },
   eventsList: {
     gap: theme.spacing[1],
-  } as ViewStyle,
+  },
   showMoreButton: {
     alignItems: "center",
     paddingVertical: theme.spacing[2],
     marginTop: theme.spacing[1],
-  } as ViewStyle,
+  },
   showMoreText: {
     color: theme.colors.primary,
-  } as TextStyle,
+  },
   emptyContainer: {
     alignItems: "center",
     paddingVertical: theme.spacing[4],
-  } as ViewStyle,
+  },
   emptyText: {
     color: theme.colors.textMuted,
-  } as TextStyle,
-});
+  },
+}));

@@ -2,16 +2,9 @@
  * Unit Tab Bar Component
  * Horizontal scrollable category tabs - Bangla focused
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
-import {
-  Pressable,
-  ScrollView,
-  TextStyle,
-  View,
-  ViewStyle,
-} from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface CategoryTab {
@@ -32,7 +25,7 @@ export function UnitTabBar({
   selectedId,
   onSelect,
 }: UnitTabBarProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   return (
     <View style={styles.container}>
@@ -72,29 +65,29 @@ export function UnitTabBar({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     marginBottom: theme.spacing[4],
-  } as ViewStyle,
+  },
   scrollContent: {
     paddingHorizontal: theme.spacing[2],
     gap: theme.spacing[1],
-  } as ViewStyle,
+  },
   tab: {
     alignItems: "center",
     paddingVertical: theme.spacing[2],
     paddingHorizontal: theme.spacing[3],
     minWidth: 60,
-  } as ViewStyle,
-  selectedTab: {} as ViewStyle,
+  },
+  selectedTab: {},
   tabText: {
     color: theme.colors.textMuted,
     marginTop: theme.spacing[1],
-  } as TextStyle,
+  },
   selectedText: {
     color: theme.colors.primary,
     marginTop: theme.spacing[1],
-  } as TextStyle,
+  },
   indicator: {
     position: "absolute",
     bottom: 0,
@@ -103,5 +96,5 @@ const stylesheet = (theme: UnistylesTheme) => ({
     height: 2,
     backgroundColor: theme.colors.primary,
     borderRadius: 1,
-  } as ViewStyle,
-});
+  },
+}));

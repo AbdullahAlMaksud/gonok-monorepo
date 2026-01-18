@@ -2,18 +2,9 @@
  * Calendar (Panjika) Screen
  * Bangla Calendar with monthly grid view and On This Day section
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
 import { useMemo, useState } from "react";
-import {
-  Modal,
-  Pressable,
-  ScrollView,
-  TextStyle,
-  View,
-  ViewStyle,
-} from "react-native";
+import { Modal, Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Header } from "@/src/components/common/Header";
@@ -30,9 +21,10 @@ import {
   getBanglaDate,
   toBanglaDigits,
 } from "@/src/utils/banglaDate";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 export default function CalendarScreen() {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState<BanglaDate | undefined>();
   const [selectedEnglishDate, setSelectedEnglishDate] = useState<
@@ -312,14 +304,14 @@ export default function CalendarScreen() {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
-  } as ViewStyle,
+  },
   scrollContent: {
     paddingBottom: theme.spacing[4],
-  } as ViewStyle,
+  },
   calendarCard: {
     marginHorizontal: theme.spacing[4],
     marginTop: theme.spacing[2],
@@ -327,7 +319,7 @@ const stylesheet = (theme: UnistylesTheme) => ({
     borderRadius: theme.radius.xl,
     padding: theme.spacing[2],
     ...theme.shadows.md,
-  } as ViewStyle,
+  },
 
   // Modal styles
   modalOverlay: {
@@ -336,91 +328,91 @@ const stylesheet = (theme: UnistylesTheme) => ({
     justifyContent: "center",
     alignItems: "center",
     padding: theme.spacing[4],
-  } as ViewStyle,
+  },
   modalContent: {
     backgroundColor: theme.colors.background,
     borderRadius: theme.radius.xl,
     padding: theme.spacing[4],
     width: "100%",
     maxWidth: 340,
-  } as ViewStyle,
+  },
   modalTitle: {
     textAlign: "center",
     marginBottom: theme.spacing[4],
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   pickerSection: {
     marginBottom: theme.spacing[4],
-  } as ViewStyle,
+  },
   pickerLabel: {
     color: theme.colors.textMuted,
     marginBottom: theme.spacing[2],
-  } as TextStyle,
+  },
   pickerScroll: {
     gap: theme.spacing[2],
-  } as ViewStyle,
+  },
   pickerItem: {
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[2],
     borderRadius: theme.radius.md,
     backgroundColor: theme.colors.surface,
-  } as ViewStyle,
+  },
   pickerItemSelected: {
     backgroundColor: theme.colors.primary,
-  } as ViewStyle,
+  },
   pickerText: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   pickerTextSelected: {
     color: "#FFFFFF",
-  } as TextStyle,
+  },
   yearNavButtons: {
     flexDirection: "row",
     justifyContent: "center",
     gap: theme.spacing[4],
     marginTop: theme.spacing[2],
-  } as ViewStyle,
+  },
   yearNavBtn: {
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[1],
     backgroundColor: theme.colors.surface,
     borderRadius: theme.radius.md,
-  } as ViewStyle,
+  },
   yearNavText: {
     color: theme.colors.primary,
-  } as TextStyle,
+  },
   monthGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: theme.spacing[2],
-  } as ViewStyle,
+  },
   monthItem: {
     width: "30%",
     paddingVertical: theme.spacing[2],
     alignItems: "center",
     borderRadius: theme.radius.md,
     backgroundColor: theme.colors.surface,
-  } as ViewStyle,
+  },
   modalActions: {
     flexDirection: "row",
     justifyContent: "flex-end",
     gap: theme.spacing[3],
     marginTop: theme.spacing[2],
-  } as ViewStyle,
+  },
   modalCancelBtn: {
     paddingHorizontal: theme.spacing[4],
     paddingVertical: theme.spacing[2],
-  } as ViewStyle,
+  },
   modalCancelText: {
     color: theme.colors.textMuted,
-  } as TextStyle,
+  },
   modalConfirmBtn: {
     paddingHorizontal: theme.spacing[4],
     paddingVertical: theme.spacing[2],
     backgroundColor: theme.colors.primary,
     borderRadius: theme.radius.md,
-  } as ViewStyle,
+  },
   modalConfirmText: {
     color: "#FFFFFF",
-  } as TextStyle,
-});
+  },
+}));

@@ -2,9 +2,8 @@
  * Calendar Grid
  * 7-column grid layout for days (Saturday-first for Bangladesh)
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
-import { TextStyle, View, ViewStyle } from "react-native";
+import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 import { BanglaDate } from "@/src/utils/banglaDate";
 import { ThemedText } from "../common/ThemedText";
@@ -39,8 +38,6 @@ export function CalendarGrid({
   onDayPress,
   selectedDate,
 }: CalendarGridProps) {
-  const { styles } = useStyles(stylesheet);
-
   // Group days into weeks (Saturday-first)
   const weeks: ((typeof days)[0] | null)[][] = [];
   let currentWeek: ((typeof days)[0] | null)[] = [];
@@ -123,34 +120,34 @@ export function CalendarGrid({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flex: 1,
-  } as ViewStyle,
+  },
   weekdayHeader: {
     flexDirection: "row",
     paddingVertical: theme.spacing[2],
     borderBottomWidth: 0,
-  } as ViewStyle,
+  },
   weekdayCell: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-  } as ViewStyle,
+  },
   weekdayText: {
     color: theme.colors.textMuted,
     fontSize: 13,
-  } as TextStyle,
+  },
   weekendText: {
     color: theme.colors.weekendText,
-  } as TextStyle,
+  },
   grid: {
     paddingTop: theme.spacing[1],
-  } as ViewStyle,
+  },
   weekRow: {
     flexDirection: "row",
-  } as ViewStyle,
+  },
   dayContainer: {
     flex: 1,
-  } as ViewStyle,
-});
+  },
+}));

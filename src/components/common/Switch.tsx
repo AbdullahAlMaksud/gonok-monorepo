@@ -2,10 +2,9 @@
  * Switch Component
  * Toggle switch for settings
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { useEffect, useRef } from "react";
 import { Animated, Pressable, ViewStyle } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 interface SwitchProps {
   value: boolean;
@@ -14,7 +13,6 @@ interface SwitchProps {
 }
 
 export function Switch({ value, onValueChange, style }: SwitchProps) {
-  const { styles } = useStyles(stylesheet);
   const translateX = useRef(new Animated.Value(value ? 20 : 2)).current;
 
   useEffect(() => {
@@ -43,19 +41,19 @@ export function Switch({ value, onValueChange, style }: SwitchProps) {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   track: {
     width: 44,
     height: 24,
     borderRadius: 12,
     justifyContent: "center",
-  } as ViewStyle,
+  },
   trackActive: {
     backgroundColor: theme.colors.primary,
-  } as ViewStyle,
+  },
   trackInactive: {
     backgroundColor: theme.colors.border,
-  } as ViewStyle,
+  },
   thumb: {
     width: 20,
     height: 20,
@@ -66,5 +64,5 @@ const stylesheet = (theme: UnistylesTheme) => ({
     shadowOpacity: 0.2,
     shadowRadius: 1,
     elevation: 2,
-  } as ViewStyle,
-});
+  },
+}));

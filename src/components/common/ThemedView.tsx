@@ -2,9 +2,8 @@
  * ThemedView Component
  * Theme-aware container view
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
-import { View, ViewProps, ViewStyle } from "react-native";
+import { View, ViewProps } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 interface ThemedViewProps extends ViewProps {
   variant?: "background" | "surface" | "card";
@@ -22,8 +21,6 @@ export function ThemedView({
   style,
   ...props
 }: ThemedViewProps) {
-  const { styles } = useStyles(stylesheet);
-
   return (
     <View
       style={
@@ -42,28 +39,28 @@ export function ThemedView({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
-  base: {} as ViewStyle,
+const styles = StyleSheet.create((theme) => ({
+  base: {},
   center: {
     alignItems: "center",
     justifyContent: "center",
-  } as ViewStyle,
+  },
   flex: {
     flex: 1,
-  } as ViewStyle,
+  },
   // Variants
   variant_background: {
     backgroundColor: theme.colors.background,
-  } as ViewStyle,
+  },
   variant_surface: {
     backgroundColor: theme.colors.surface,
-  } as ViewStyle,
+  },
   variant_card: {
     backgroundColor: theme.colors.card,
     flex: 1,
-  } as ViewStyle,
+  },
   centered: {
     alignItems: "center",
     justifyContent: "center",
-  } as ViewStyle,
-});
+  },
+}));

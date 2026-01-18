@@ -2,14 +2,13 @@
  * Result Card Component
  * Shows date difference calculation results
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { toBanglaDigits } from "@/src/utils/banglaDate";
 import {
   DateDifferenceResult,
   formatWeeksAndDays,
 } from "@/src/utils/dateCalculations";
-import { TextStyle, View, ViewStyle } from "react-native";
+import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface ResultCardProps {
@@ -17,8 +16,6 @@ interface ResultCardProps {
 }
 
 export function ResultCard({ result }: ResultCardProps) {
-  const { styles } = useStyles(stylesheet);
-
   return (
     <View style={styles.container}>
       {/* Section Title */}
@@ -100,54 +97,54 @@ export function ResultCard({ result }: ResultCardProps) {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     marginTop: theme.spacing[4],
-  } as ViewStyle,
+  },
   sectionTitle: {
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[3],
-  } as TextStyle,
+  },
   mainCard: {
     backgroundColor: theme.colors.card,
     borderRadius: theme.radius.xl,
     padding: theme.spacing[5],
     marginBottom: theme.spacing[3],
     ...theme.shadows.sm,
-  } as ViewStyle,
+  },
   primaryRow: {
     flexDirection: "row",
     justifyContent: "space-around",
     marginBottom: theme.spacing[4],
-  } as ViewStyle,
+  },
   valueBox: {
     alignItems: "center",
     flex: 1,
-  } as ViewStyle,
+  },
   bigNumber: {
     fontSize: 36,
     color: theme.colors.primary,
     lineHeight: 44,
-  } as TextStyle,
+  },
   valueLabel: {
     color: theme.colors.textSecondary,
     marginTop: theme.spacing[1],
-  } as TextStyle,
+  },
   durationRow: {
     alignItems: "center",
     paddingTop: theme.spacing[3],
     borderTopWidth: 1,
     borderTopColor: theme.colors.border,
-  } as ViewStyle,
+  },
   durationText: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   detailsCard: {
     backgroundColor: theme.colors.card,
     borderRadius: theme.radius.xl,
     padding: theme.spacing[4],
     ...theme.shadows.sm,
-  } as ViewStyle,
+  },
   detailRow: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -155,14 +152,14 @@ const stylesheet = (theme: UnistylesTheme) => ({
     paddingVertical: theme.spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.border,
-  } as ViewStyle,
+  },
   lastRow: {
     borderBottomWidth: 0,
-  } as ViewStyle,
+  },
   detailLabel: {
     color: theme.colors.textSecondary,
-  } as TextStyle,
+  },
   detailValue: {
     color: theme.colors.primary,
-  } as TextStyle,
-});
+  },
+}));

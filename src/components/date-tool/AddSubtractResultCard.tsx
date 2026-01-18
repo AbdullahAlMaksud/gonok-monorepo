@@ -2,10 +2,9 @@
  * Add/Subtract Result Card Component
  * Shows result of date add/subtract calculation
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { DateAddSubtractResult } from "@/src/utils/dateCalculations";
-import { TextStyle, View, ViewStyle } from "react-native";
+import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface AddSubtractResultCardProps {
@@ -17,8 +16,6 @@ export function AddSubtractResultCard({
   result,
   operation,
 }: AddSubtractResultCardProps) {
-  const { styles } = useStyles(stylesheet);
-
   return (
     <View style={styles.container}>
       {/* Section Title */}
@@ -44,31 +41,31 @@ export function AddSubtractResultCard({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     marginTop: theme.spacing[4],
-  } as ViewStyle,
+  },
   sectionTitle: {
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[3],
-  } as TextStyle,
+  },
   mainCard: {
     backgroundColor: theme.colors.card,
     borderRadius: theme.radius.xl,
     padding: theme.spacing[5],
     alignItems: "center",
     ...theme.shadows.sm,
-  } as ViewStyle,
+  },
   operationLabel: {
     color: theme.colors.textSecondary,
     marginBottom: theme.spacing[2],
-  } as TextStyle,
+  },
   resultDate: {
     fontSize: 28,
     color: theme.colors.primary,
     marginBottom: theme.spacing[2],
-  } as TextStyle,
+  },
   dayName: {
     color: theme.colors.textSecondary,
-  } as TextStyle,
-});
+  },
+}));

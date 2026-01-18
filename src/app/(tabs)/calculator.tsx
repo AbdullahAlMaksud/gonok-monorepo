@@ -2,10 +2,8 @@
  * Calculator Screen
  * Full calculator with Bangla digit support
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { useState } from "react";
-import { Pressable, View, ViewStyle } from "react-native";
+import { Pressable, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
@@ -15,9 +13,10 @@ import {
 import { Header } from "@/src/components/common/Header";
 import { ThemedText } from "@/src/components/common/ThemedText";
 import { useCalculatorStore } from "@/src/store/calculatorStore";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 export default function CalculatorScreen() {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
   const [useBangla, setUseBangla] = useState(false);
 
   const { display, append, clear, backspace, calculate } = useCalculatorStore();
@@ -75,13 +74,13 @@ export default function CalculatorScreen() {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
-  } as ViewStyle,
+  },
   displayArea: {
     height: 120,
     justifyContent: "center",
-  } as ViewStyle,
-});
+  },
+}));

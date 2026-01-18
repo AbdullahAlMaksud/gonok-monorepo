@@ -2,11 +2,10 @@
  * Numeric Keypad Component
  * Compact keypad with Bangla digit support
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { toBanglaDigits } from "@/src/utils/banglaDate";
 import { Ionicons } from "@expo/vector-icons";
-import { Pressable, Text, TextStyle, View, ViewStyle } from "react-native";
+import { Pressable, Text, View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 interface NumericKeypadProps {
   onDigitPress: (digit: string) => void;
@@ -21,7 +20,7 @@ export function NumericKeypad({
   onBackspacePress,
   useBangla = true,
 }: NumericKeypadProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   const getDigitLabel = (digit: string) => {
     return useBangla ? toBanglaDigits(parseInt(digit)) : digit;
@@ -91,16 +90,16 @@ export function NumericKeypad({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[2],
     backgroundColor: theme.colors.background,
-  } as ViewStyle,
+  },
   row: {
     flexDirection: "row",
     marginBottom: 4,
-  } as ViewStyle,
+  },
   button: {
     flex: 1,
     marginHorizontal: 4,
@@ -110,17 +109,17 @@ const stylesheet = (theme: UnistylesTheme) => ({
     alignItems: "center",
     justifyContent: "center",
     ...theme.shadows.xs,
-  } as ViewStyle,
+  },
   backspaceButton: {
     backgroundColor: "#E8F5E9",
-  } as ViewStyle,
+  },
   pressed: {
     opacity: 0.7,
     transform: [{ scale: 0.96 }],
-  } as ViewStyle,
+  },
   buttonText: {
     fontFamily: "July-Bold",
     fontSize: 20,
     color: theme.colors.textPrimary,
-  } as TextStyle,
-});
+  },
+}));

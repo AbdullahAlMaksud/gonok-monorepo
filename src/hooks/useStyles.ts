@@ -1,14 +1,35 @@
-import { useTheme } from "@/src/lib/ThemeProvider";
+/**
+ * Unistyles helper utilities for Unistyles 3.x
+ * Note: Unistyles 3.x doesn't use hooks - it uses StyleSheet.create directly
+ */
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 /**
- * Custom hook to resolve stylesheets with theme
- * Replaces useUnistyles-based implementation
+ * Get current theme from Unistyles Runtime
+ * This is NOT a hook - it reads the current theme synchronously
  */
-export function useStyles<T>(stylesheet?: (theme: any, rt?: any) => T) {
-  const { theme } = useTheme();
-
-  return {
-    styles: stylesheet ? stylesheet(theme) : ({} as T),
-    theme,
-  };
+export function getTheme() {
+  return UnistylesRuntime.getTheme();
 }
+
+/**
+ * Get current runtime info from Unistyles
+ */
+export function getRuntime() {
+  return UnistylesRuntime;
+}
+
+/**
+ * Create styles with theme support
+ * Use this instead of the old useStyles hook
+ *
+ * @example
+ * const stylesheet = StyleSheet.create((theme) => ({
+ *   container: { backgroundColor: theme.colors.background }
+ * }));
+ *
+ * // In component:
+ * const theme = getTheme();
+ * <View style={stylesheet.container} />
+ */
+export { StyleSheet };

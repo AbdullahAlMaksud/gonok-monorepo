@@ -2,9 +2,8 @@
  * Card Component
  * Elevated card with shadow and rounded corners
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { View, ViewStyle } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 interface CardProps {
   children: React.ReactNode;
@@ -21,8 +20,6 @@ export function Card({
   radius = "md",
   style,
 }: CardProps) {
-  const { styles } = useStyles(stylesheet);
-
   return (
     <View
       style={
@@ -40,52 +37,52 @@ export function Card({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   base: {
     backgroundColor: theme.colors.card,
     overflow: "hidden",
-  } as ViewStyle,
+  },
   // Variants
   variant_flat: {
     borderWidth: 0,
     backgroundColor: theme.colors.surface,
-  } as ViewStyle,
+  },
   variant_elevated: {
     ...theme.shadows.sm,
     backgroundColor: theme.colors.card,
-  } as ViewStyle,
+  },
   variant_outlined: {
     borderWidth: 1,
     borderColor: theme.colors.border,
     backgroundColor: "transparent",
-  } as ViewStyle,
+  },
   // Padding
   padding_none: {
     padding: 0,
-  } as ViewStyle,
+  },
   padding_sm: {
     padding: theme.spacing[2],
-  } as ViewStyle,
+  },
   padding_md: {
     padding: theme.spacing[4],
-  } as ViewStyle,
+  },
   padding_lg: {
     padding: theme.spacing[6],
-  } as ViewStyle,
+  },
   // Radius
   radius_none: {
     borderRadius: 0,
-  } as ViewStyle,
+  },
   radius_sm: {
     borderRadius: theme.radius.sm,
-  } as ViewStyle,
+  },
   radius_md: {
     borderRadius: theme.radius.md,
-  } as ViewStyle,
+  },
   radius_lg: {
     borderRadius: theme.radius.lg,
-  } as ViewStyle,
+  },
   radius_xl: {
     borderRadius: theme.radius.xl,
-  } as ViewStyle,
-});
+  },
+}));

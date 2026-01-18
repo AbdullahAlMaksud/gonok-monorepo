@@ -2,10 +2,9 @@
  * Calculator Header Component
  * Shows calendar icon, title, language toggle, and settings
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
-import { Pressable, TextStyle, View, ViewStyle } from "react-native";
+import { Pressable, View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface CalculatorHeaderProps {
@@ -21,7 +20,7 @@ export function CalculatorHeader({
   onSettingsPress,
   onCalendarPress,
 }: CalculatorHeaderProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   return (
     <View style={styles.container}>
@@ -88,20 +87,20 @@ export function CalculatorHeader({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     paddingHorizontal: theme.spacing[4],
     paddingTop: theme.spacing[2],
-  } as ViewStyle,
+  },
   topRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: theme.spacing[3],
-  } as ViewStyle,
+  },
   iconButton: {
     padding: theme.spacing[2],
-  } as ViewStyle,
+  },
   calendarIcon: {
     width: 40,
     height: 40,
@@ -109,31 +108,31 @@ const stylesheet = (theme: UnistylesTheme) => ({
     backgroundColor: "#E8F5E9",
     alignItems: "center",
     justifyContent: "center",
-  } as ViewStyle,
+  },
   title: {
     color: theme.colors.textPrimary,
     letterSpacing: 1,
-  } as TextStyle,
+  },
   toggleContainer: {
     flexDirection: "row",
     backgroundColor: theme.colors.surface,
     borderRadius: theme.radius.full,
     padding: 4,
-  } as ViewStyle,
+  },
   toggleButton: {
     flex: 1,
     paddingVertical: theme.spacing[2],
     alignItems: "center",
     borderRadius: theme.radius.full,
-  } as ViewStyle,
+  },
   toggleActive: {
     backgroundColor: theme.colors.card,
     ...theme.shadows.xs,
-  } as ViewStyle,
+  },
   toggleTextActive: {
     color: theme.colors.primary,
-  } as TextStyle,
+  },
   toggleTextInactive: {
     color: theme.colors.textMuted,
-  } as TextStyle,
-});
+  },
+}));

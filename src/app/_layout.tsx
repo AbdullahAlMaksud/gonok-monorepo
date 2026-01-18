@@ -2,12 +2,11 @@
  * Root Layout - GonokApp
  * Handles font loading and Theme initialization
  */
+import { ThemeProvider } from "@/src/lib/ThemeProvider";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
-
-import { ThemeProvider } from "@/src/lib/ThemeProvider";
 
 // Prevent splash screen from auto-hiding
 SplashScreen.preventAutoHideAsync();
