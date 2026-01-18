@@ -259,9 +259,10 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.textPrimary,
   },
   body: {
-    flex: 1,
+    // flex: 1, // Removed to allow keypad to fill remaining space
     paddingHorizontal: theme.spacing[4],
     justifyContent: "center",
     gap: theme.spacing[2],
+    paddingTop: theme.spacing[2], // Added some top padding
   },
 }));

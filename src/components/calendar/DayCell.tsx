@@ -10,6 +10,7 @@ import { ThemedText } from "../common/ThemedText";
 interface DayCellProps {
   day: number;
   englishDay: number;
+  hijriDay?: string; // New prop
   isToday?: boolean;
   isSelected?: boolean;
   isWeekend?: boolean;
@@ -20,6 +21,7 @@ interface DayCellProps {
 export function DayCell({
   day,
   englishDay,
+  hijriDay,
   isToday,
   isSelected,
   isWeekend,
@@ -59,18 +61,33 @@ export function DayCell({
         </ThemedText>
       </View>
 
-      {/* English Day - below */}
-      <ThemedText
-        size="xs"
-        style={
-          [
-            styles.englishText,
-            isHighlighted && styles.highlightedSubText,
-          ] as any
-        }
-      >
-        {englishDay}
-      </ThemedText>
+      {/* English & Hijri Row */}
+      <View style={styles.bottomRow}>
+        <ThemedText
+          size="xs"
+          style={
+            [
+              styles.englishText,
+              isHighlighted && styles.highlightedSubText,
+            ] as any
+          }
+        >
+          {englishDay}
+        </ThemedText>
+        {hijriDay && (
+          <ThemedText
+            size="xs"
+            style={
+              [
+                styles.hijriText,
+                isHighlighted && styles.highlightedSubText,
+              ] as any
+            }
+          >
+            {hijriDay}
+          </ThemedText>
+        )}
+      </View>
 
       {/* Holiday indicator */}
       {isHoliday && !isHighlighted && <View style={styles.holidayDot as any} />}
@@ -108,10 +125,19 @@ const styles = StyleSheet.create((theme) => ({
   highlightedText: {
     color: "#FFFFFF",
   },
+  bottomRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 2,
+  },
   englishText: {
     color: theme.colors.textMuted,
-    marginTop: 2,
     fontSize: 11,
+  },
+  hijriText: {
+    color: theme.colors.primary,
+    fontSize: 10, // Slightly smaller
   },
   highlightedSubText: {
     color: theme.colors.primary,

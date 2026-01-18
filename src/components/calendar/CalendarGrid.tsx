@@ -19,12 +19,24 @@ interface CalendarGridProps {
     weekdayIndex: number; // 0-6 (Sun-Sat)
     banglaDateObj: BanglaDate;
   }[];
+  hijriData?: Record<
+    string,
+    { day: string; month: string; year: string; fullDate: string }
+  >; // New prop
   onDayPress: (date: BanglaDate) => void;
   selectedDate?: BanglaDate;
 }
 
 // Bangladesh week starts with Saturday (শনি)
-const WEEKDAYS_BANGLA = ["শনি", "রবি", "সোম", "মঙ্গল", "বৃহঃ", "বৃহু", "শুক্র"];
+const WEEKDAYS_BANGLA = [
+  "শনি",
+  "রবি",
+  "সোম",
+  "মঙ্গল",
+  "বৃহঃ",
+  "বৃহু",
+  "শুক্র",
+];
 
 // Map JS weekday (0=Sun) to BD weekday (0=Sat)
 function jsToBDWeekday(jsWeekday: number): number {
@@ -35,6 +47,7 @@ function jsToBDWeekday(jsWeekday: number): number {
 
 export function CalendarGrid({
   days,
+  hijriData,
   onDayPress,
   selectedDate,
 }: CalendarGridProps) {
@@ -100,6 +113,9 @@ export function CalendarGrid({
                   <DayCell
                     day={day.banglaDay}
                     englishDay={day.englishDate.getDate()}
+                    hijriDay={
+                      hijriData?.[day.englishDate.getDate().toString()]?.day
+                    } // Pass Hijri day
                     isToday={day.isToday}
                     isWeekend={jsToBDWeekday(day.weekdayIndex) === 6} // Friday
                     isSelected={

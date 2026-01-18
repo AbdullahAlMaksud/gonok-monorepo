@@ -3,8 +3,8 @@
  * Bangla Calendar with monthly grid view and On This Day section
  */
 import { Ionicons } from "@expo/vector-icons";
-import { useMemo, useState } from "react";
-import { Modal, Pressable, ScrollView, View } from "react-native";
+import React, { useMemo, useState } from "react";
+import { Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Header } from "@/src/components/common/Header";
@@ -15,22 +15,36 @@ import {
   CalendarHeader,
   PanjikaSection,
 } from "@/src/components/calendar";
+import { useHijriDate, useHijriMonth } from "@/src/hooks/useHijriDate";
+import { useTheme } from "@/src/lib/ThemeProvider";
 import {
   BanglaDate,
   banglaMonths,
   getBanglaDate,
   toBanglaDigits,
 } from "@/src/utils/banglaDate";
-import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 export default function CalendarScreen() {
-  const theme = UnistylesRuntime.getTheme();
+  const { theme } = useTheme();
+  const styles = useMemo(() => createStyles(theme), [theme]);
+
   const [currentDate, setCurrentDate] = useState(new Date());
-  const [selectedDate, setSelectedDate] = useState<BanglaDate | undefined>();
+  const [selectedDate, setSelectedDate] = useState<BanglaDate | undefined>(
+    getBanglaDate(new Date()) // Initialize with today's Bangla date
+  );
   const [selectedEnglishDate, setSelectedEnglishDate] = useState<
     Date | undefined
-  >();
+  >(new Date()); // Initialize with today
   const [showDatePicker, setShowDatePicker] = useState(false);
+
+  // Hijri Date Hook (Single date for header)
+  const { hijriDate } = useHijriDate(selectedEnglishDate || currentDate);
+
+  // Hijri Month Hook (For grid)
+  const { hijriMonthData } = useHijriMonth(
+    currentDate.getMonth() + 1,
+    currentDate.getFullYear()
+  );
 
   const bDate = getBanglaDate(currentDate);
 
@@ -103,6 +117,7 @@ export default function CalendarScreen() {
     const today = new Date();
     setCurrentDate(today);
     setSelectedDate(getBanglaDate(today));
+    setSelectedEnglishDate(today);
   };
 
   const openDatePicker = () => {
@@ -144,6 +159,7 @@ export default function CalendarScreen() {
               banglaYear={bDate.year}
               banglaDay={selectedDate?.day}
               englishDate={selectedEnglishDate}
+              hijriDate={hijriDate?.fullDate} // Pass hijri date to header
               onPrevMonth={handlePrevMonth}
               onNextMonth={handleNextMonth}
               onMonthYearPress={openDatePicker}
@@ -151,6 +167,7 @@ export default function CalendarScreen() {
 
             <CalendarGrid
               days={calendarDays}
+              hijriData={hijriMonthData || undefined} // Pass hijri month data to grid
               selectedDate={selectedDate}
               onDayPress={(banglaDate) => {
                 setSelectedDate(banglaDate);
@@ -184,7 +201,7 @@ export default function CalendarScreen() {
           style={styles.modalOverlay}
           onPress={() => setShowDatePicker(false)}
         >
-          <Pressable style={styles.modalContent} onPress={() => {}}>
+          <Pressable style={styles.modalContent} onPress={() => { }}>
             <ThemedText weight="bold" size="lg" style={styles.modalTitle}>
               তারিখ নির্বাচন করুন
             </ThemedText>
@@ -304,115 +321,116 @@ export default function CalendarScreen() {
   );
 }
 
-const styles = StyleSheet.create((theme) => ({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  scrollContent: {
-    paddingBottom: theme.spacing[4],
-  },
-  calendarCard: {
-    marginHorizontal: theme.spacing[4],
-    marginTop: theme.spacing[2],
-    backgroundColor: theme.colors.card,
-    borderRadius: theme.radius.xl,
-    padding: theme.spacing[2],
-    ...theme.shadows.md,
-  },
+const createStyles = (theme: any) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+    },
+    scrollContent: {
+      paddingBottom: theme.spacing[4],
+    },
+    calendarCard: {
+      marginHorizontal: theme.spacing[4],
+      marginTop: theme.spacing[2],
+      backgroundColor: theme.colors.card,
+      borderRadius: theme.radius.xl,
+      padding: theme.spacing[2],
+      ...theme.shadows.md,
+    },
 
-  // Modal styles
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: theme.spacing[4],
-  },
-  modalContent: {
-    backgroundColor: theme.colors.background,
-    borderRadius: theme.radius.xl,
-    padding: theme.spacing[4],
-    width: "100%",
-    maxWidth: 340,
-  },
-  modalTitle: {
-    textAlign: "center",
-    marginBottom: theme.spacing[4],
-    color: theme.colors.textPrimary,
-  },
-  pickerSection: {
-    marginBottom: theme.spacing[4],
-  },
-  pickerLabel: {
-    color: theme.colors.textMuted,
-    marginBottom: theme.spacing[2],
-  },
-  pickerScroll: {
-    gap: theme.spacing[2],
-  },
-  pickerItem: {
-    paddingHorizontal: theme.spacing[3],
-    paddingVertical: theme.spacing[2],
-    borderRadius: theme.radius.md,
-    backgroundColor: theme.colors.surface,
-  },
-  pickerItemSelected: {
-    backgroundColor: theme.colors.primary,
-  },
-  pickerText: {
-    color: theme.colors.textPrimary,
-  },
-  pickerTextSelected: {
-    color: "#FFFFFF",
-  },
-  yearNavButtons: {
-    flexDirection: "row",
-    justifyContent: "center",
-    gap: theme.spacing[4],
-    marginTop: theme.spacing[2],
-  },
-  yearNavBtn: {
-    paddingHorizontal: theme.spacing[3],
-    paddingVertical: theme.spacing[1],
-    backgroundColor: theme.colors.surface,
-    borderRadius: theme.radius.md,
-  },
-  yearNavText: {
-    color: theme.colors.primary,
-  },
-  monthGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: theme.spacing[2],
-  },
-  monthItem: {
-    width: "30%",
-    paddingVertical: theme.spacing[2],
-    alignItems: "center",
-    borderRadius: theme.radius.md,
-    backgroundColor: theme.colors.surface,
-  },
-  modalActions: {
-    flexDirection: "row",
-    justifyContent: "flex-end",
-    gap: theme.spacing[3],
-    marginTop: theme.spacing[2],
-  },
-  modalCancelBtn: {
-    paddingHorizontal: theme.spacing[4],
-    paddingVertical: theme.spacing[2],
-  },
-  modalCancelText: {
-    color: theme.colors.textMuted,
-  },
-  modalConfirmBtn: {
-    paddingHorizontal: theme.spacing[4],
-    paddingVertical: theme.spacing[2],
-    backgroundColor: theme.colors.primary,
-    borderRadius: theme.radius.md,
-  },
-  modalConfirmText: {
-    color: "#FFFFFF",
-  },
-}));
+    // Modal styles
+    modalOverlay: {
+      flex: 1,
+      backgroundColor: "rgba(0,0,0,0.5)",
+      justifyContent: "center",
+      alignItems: "center",
+      padding: theme.spacing[4],
+    },
+    modalContent: {
+      backgroundColor: theme.colors.background,
+      borderRadius: theme.radius.xl,
+      padding: theme.spacing[4],
+      width: "100%",
+      maxWidth: 340,
+    },
+    modalTitle: {
+      textAlign: "center",
+      marginBottom: theme.spacing[4],
+      color: theme.colors.textPrimary,
+    },
+    pickerSection: {
+      marginBottom: theme.spacing[4],
+    },
+    pickerLabel: {
+      color: theme.colors.textMuted,
+      marginBottom: theme.spacing[2],
+    },
+    pickerScroll: {
+      gap: theme.spacing[2],
+    },
+    pickerItem: {
+      paddingHorizontal: theme.spacing[3],
+      paddingVertical: theme.spacing[2],
+      borderRadius: theme.radius.md,
+      backgroundColor: theme.colors.surface,
+    },
+    pickerItemSelected: {
+      backgroundColor: theme.colors.primary,
+    },
+    pickerText: {
+      color: theme.colors.textPrimary,
+    },
+    pickerTextSelected: {
+      color: "#FFFFFF",
+    },
+    yearNavButtons: {
+      flexDirection: "row",
+      justifyContent: "center",
+      gap: theme.spacing[4],
+      marginTop: theme.spacing[2],
+    },
+    yearNavBtn: {
+      paddingHorizontal: theme.spacing[3],
+      paddingVertical: theme.spacing[1],
+      backgroundColor: theme.colors.surface,
+      borderRadius: theme.radius.md,
+    },
+    yearNavText: {
+      color: theme.colors.primary,
+    },
+    monthGrid: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: theme.spacing[2],
+    },
+    monthItem: {
+      width: "30%",
+      paddingVertical: theme.spacing[2],
+      alignItems: "center",
+      borderRadius: theme.radius.md,
+      backgroundColor: theme.colors.surface,
+    },
+    modalActions: {
+      flexDirection: "row",
+      justifyContent: "flex-end",
+      gap: theme.spacing[3],
+      marginTop: theme.spacing[2],
+    },
+    modalCancelBtn: {
+      paddingHorizontal: theme.spacing[4],
+      paddingVertical: theme.spacing[2],
+    },
+    modalCancelText: {
+      color: theme.colors.textMuted,
+    },
+    modalConfirmBtn: {
+      paddingHorizontal: theme.spacing[4],
+      paddingVertical: theme.spacing[2],
+      backgroundColor: theme.colors.primary,
+      borderRadius: theme.radius.md,
+    },
+    modalConfirmText: {
+      color: "#FFFFFF",
+    },
+  });

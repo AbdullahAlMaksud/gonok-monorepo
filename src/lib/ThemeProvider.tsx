@@ -4,8 +4,9 @@
  */
 import { useSettingsStore } from "@/src/store/settingsStore";
 import { darkTheme, lightTheme } from "@/src/themes";
-import React, { createContext, ReactNode, useContext, useMemo } from "react";
+import React, { createContext, ReactNode, useContext, useEffect, useMemo } from "react";
 import { useColorScheme } from "react-native";
+import { UnistylesRuntime } from "react-native-unistyles";
 
 export type ThemeMode = "light" | "dark" | "system";
 
@@ -40,6 +41,16 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     }
     return themeMode === "dark" ? darkTheme : lightTheme;
   }, [themeMode, systemColorScheme]);
+
+  // Sync with UnistylesRuntime
+  useEffect(() => {
+    if (themeMode === "system") {
+      UnistylesRuntime.setAdaptiveThemes(true);
+    } else {
+      UnistylesRuntime.setAdaptiveThemes(false);
+      UnistylesRuntime.setTheme(themeMode);
+    }
+  }, [themeMode]);
 
   // Check if dark mode is active
   const isDarkMode = useMemo(() => {

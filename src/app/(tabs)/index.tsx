@@ -2,14 +2,16 @@
  * Home Screen
  * Main dashboard with today's date, quick actions, and highlights
  */
-import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+import { useTheme } from "@/src/lib/ThemeProvider";
+import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import { Pressable, ScrollView, View } from "react-native";
+import React from "react";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 import { ThemedText } from "@/src/components/common/ThemedText";
+import { WeatherCard } from "@/src/components/home/weather-card";
 import { OnThisDaySection } from "@/src/components/on-this-day";
 import { useSunTimes } from "@/src/hooks/useSunTimes";
 import {
@@ -20,7 +22,8 @@ import {
 } from "@/src/utils/banglaDate";
 
 export default function HomeScreen() {
-  const theme = UnistylesRuntime.getTheme();
+  const { theme } = useTheme();
+  const styles = React.useMemo(() => createStyles(theme), [theme]);
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
@@ -75,9 +78,7 @@ export default function HomeScreen() {
     },
   ];
 
-  // Placeholder panjika info
-  const tithi = "শুক্লা দশমী";
-  const nakshatra = "রোহিণী";
+
 
   return (
     <View
@@ -208,38 +209,8 @@ export default function HomeScreen() {
           ))}
         </View>
 
-        {/* Info Cards Row */}
-        <View style={styles.infoCardsRow}>
-          {/* Tithi Card */}
-          <View style={[styles.infoCard, { backgroundColor: "#E8F5E9" }]}>
-            <View style={styles.infoCardHeader}>
-              <MaterialCommunityIcons
-                name="star-four-points"
-                size={16}
-                color={theme.colors.primary}
-              />
-              <ThemedText size="xs" style={styles.infoCardLabel}>
-                তিথি
-              </ThemedText>
-            </View>
-            <ThemedText weight="bold" size="lg" style={styles.infoCardValue}>
-              {tithi}
-            </ThemedText>
-          </View>
-
-          {/* Nakshatra Card */}
-          <View style={[styles.infoCard, { backgroundColor: "#FFF8E1" }]}>
-            <View style={styles.infoCardHeader}>
-              <Ionicons name="star" size={16} color={theme.colors.warning} />
-              <ThemedText size="xs" style={styles.infoCardLabel}>
-                নক্ষত্র
-              </ThemedText>
-            </View>
-            <ThemedText weight="bold" size="lg" style={styles.infoCardValue}>
-              {nakshatra}
-            </ThemedText>
-          </View>
-        </View>
+        {/* Weather Card */}
+        <WeatherCard />
 
         {/* On This Day Section */}
         <OnThisDaySection />
@@ -248,7 +219,8 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create((theme) => ({
+// Define styles function
+const createStyles = (theme: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
@@ -259,7 +231,7 @@ const styles = StyleSheet.create((theme) => ({
 
   // Home Header
   homeHeader: {
-    flexDirection: "row",
+    flexDirection: "row-reverse",
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: 16,
@@ -291,11 +263,12 @@ const styles = StyleSheet.create((theme) => ({
     marginBottom: theme.spacing[1],
   },
   banglaBigDate: {
-    color: "#FFFFFF",
+    color: theme.colors.white,
     fontSize: 48,
-    height: 30,
+    // height: 38,
     textAlign: "center",
     marginBottom: theme.spacing[3],
+    lineHeight: 48,
   },
   dateChipsRow: {
     flexDirection: "row",
@@ -315,7 +288,7 @@ const styles = StyleSheet.create((theme) => ({
 
   // Sun Times Card
   sunTimesCard: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: theme.colors.card,
     borderRadius: theme.radius.xl,
     flexDirection: "row",
     alignItems: "center",
@@ -323,6 +296,7 @@ const styles = StyleSheet.create((theme) => ({
     paddingVertical: theme.spacing[3],
     paddingHorizontal: theme.spacing[4],
     marginHorizontal: theme.spacing[2],
+    shadowColor: theme.colors.black, // Explicit shadow color if needed or use theme.shadows
     ...theme.shadows.md,
   },
   sunTimeItem: {
@@ -409,4 +383,4 @@ const styles = StyleSheet.create((theme) => ({
   infoCardValue: {
     color: theme.colors.textPrimary,
   },
-}));
+});

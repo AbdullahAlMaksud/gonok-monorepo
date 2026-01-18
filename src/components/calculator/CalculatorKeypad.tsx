@@ -50,7 +50,7 @@ export function CalculatorKeypad({
         <CalculatorButton
           icon="menu"
           variant="operator"
-          onPress={onMenuPress || (() => {})}
+          onPress={onMenuPress || (() => { })}
         />
       </View>
 
@@ -137,6 +137,7 @@ export function CalculatorKeypad({
 
 const styles = StyleSheet.create((theme) => ({
   container: {
+    flex: 1, // Fill remaining space
     backgroundColor: theme.colors.surface,
     borderTopLeftRadius: theme.radius.xl,
     borderTopRightRadius: theme.radius.xl,
@@ -145,6 +146,7 @@ const styles = StyleSheet.create((theme) => ({
     paddingBottom: theme.spacing[2],
   },
   row: {
+    flex: 1, // Rows expand vertically
     flexDirection: "row",
   },
 }));

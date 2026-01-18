@@ -33,8 +33,7 @@ export default function SettingsScreen() {
     setThemeMode,
   } = useSettingsStore();
 
-  const isDarkMode = themeMode === "dark";
-  const toggleDarkMode = () => setThemeMode(isDarkMode ? "light" : "dark");
+
 
   return (
     <SafeAreaView
@@ -45,20 +44,8 @@ export default function SettingsScreen() {
       {/* Using the new Header component, with a back button as left icon since we are in a stack now */}
       <Header
         title="সেটিংস"
-        leftIcon={
-          <Pressable onPress={() => router.back()} style={styles.headerButton}>
-            <ThemedText weight="medium" size="md" style={{ color: "#FFFFFF" }}>
-              ← ফিরে যান
-            </ThemedText>
-          </Pressable>
-        }
-        // No settings button needed on settings screen itself, or maybe hidden?
-        // The previous design had it empty on the right.
-        // We can pass a dummy function or empty view if needed, but Header has fixed right button.
-        // Actually, the Header component I wrote has a FIXED settings button on the right.
-        // For the settings screen itself, we probably don't want a settings button to itself.
-        // But the user said "reuseable header like this... right button should be alwayes settingsg".
-        // If I am ON the settings screen, clicking settings button again is weird but acceptable.
+        showBack={true}
+        hideSettings={true}
       />
 
       <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
@@ -169,33 +156,53 @@ export default function SettingsScreen() {
             </ThemedText>
 
             {/* Dark Mode */}
+            {/* Theme Mode */}
             <View style={styles.settingCard}>
-              <View style={styles.toggleRow}>
-                <View style={styles.settingRowLeft}>
-                  <View style={styles.settingIcon}>
-                    <Ionicons
-                      name="moon-outline"
-                      size={20}
-                      color={theme.colors.primary}
-                    />
-                  </View>
-                  <ThemedText
-                    weight="medium"
-                    size="md"
-                    style={styles.settingLabel}
-                  >
-                    ডার্ক মোড
-                  </ThemedText>
+              <View style={styles.settingRow}>
+                <View style={styles.settingIcon}>
+                  <Ionicons
+                    name="color-palette-outline"
+                    size={20}
+                    color={theme.colors.primary}
+                  />
                 </View>
-                <Switch
-                  value={isDarkMode}
-                  onValueChange={toggleDarkMode}
-                  trackColor={{
-                    false: theme.colors.border,
-                    true: theme.colors.primary,
-                  }}
-                  thumbColor="#FFFFFF"
-                />
+                <ThemedText
+                  weight="medium"
+                  size="md"
+                  style={styles.settingLabel}
+                >
+                  থিম
+                </ThemedText>
+              </View>
+              <View style={styles.optionsRow}>
+                {[
+                  { id: "system", label: "সিস্টেম" },
+                  { id: "light", label: "লাইট" },
+                  { id: "dark", label: "ডার্ক" },
+                ].map((mode) => (
+                  <Pressable
+                    key={mode.id}
+                    onPress={() => setThemeMode(mode.id as any)}
+                    style={
+                      [
+                        styles.optionButton,
+                        themeMode === mode.id && styles.optionButtonActive,
+                      ] as any
+                    }
+                  >
+                    <ThemedText
+                      size="xs"
+                      weight={themeMode === mode.id ? "bold" : "medium"}
+                      style={
+                        themeMode === mode.id
+                          ? styles.optionTextActive
+                          : styles.optionText
+                      }
+                    >
+                      {mode.label}
+                    </ThemedText>
+                  </Pressable>
+                ))}
               </View>
             </View>
 

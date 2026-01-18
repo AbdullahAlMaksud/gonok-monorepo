@@ -21,6 +21,8 @@ interface HeaderProps {
   showBack?: boolean;
   /** Back button handler */
   onBackPress?: () => void;
+  /** Hide settings button */
+  hideSettings?: boolean;
 }
 
 export function Header({
@@ -29,6 +31,7 @@ export function Header({
   onSettingsPress,
   showBack,
   onBackPress,
+  hideSettings,
 }: HeaderProps) {
   const theme = UnistylesRuntime.getTheme();
   const insets = useSafeAreaInsets();
@@ -87,15 +90,17 @@ export function Header({
         </View>
 
         <View style={styles.rightContainer}>
-          <Pressable
-            onPress={handleSettingsPress}
-            style={({ pressed }) => [
-              styles.settingsButton,
-              { opacity: pressed ? 0.7 : 1 },
-            ]}
-          >
-            <Ionicons name="settings-outline" size={24} color="#FFFFFF" />
-          </Pressable>
+          {!hideSettings && (
+            <Pressable
+              onPress={handleSettingsPress}
+              style={({ pressed }) => [
+                styles.settingsButton,
+                { opacity: pressed ? 0.7 : 1 },
+              ]}
+            >
+              <Ionicons name="settings-outline" size={24} color="#FFFFFF" />
+            </Pressable>
+          )}
         </View>
       </View>
     </>

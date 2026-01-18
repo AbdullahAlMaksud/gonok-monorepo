@@ -92,18 +92,20 @@ export function NumericKeypad({
 
 const styles = StyleSheet.create((theme) => ({
   container: {
+    flex: 1, // Fill remaining space
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[2],
     backgroundColor: theme.colors.background,
   },
   row: {
+    flex: 1, // Rows expand
     flexDirection: "row",
     marginBottom: 4,
   },
   button: {
     flex: 1,
     marginHorizontal: 4,
-    height: 44,
+    // height: 44, // Removed for flex
     borderRadius: theme.radius.md,
     backgroundColor: theme.colors.card,
     alignItems: "center",

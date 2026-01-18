@@ -85,7 +85,7 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: theme.radius.md,
     alignItems: "center",
     justifyContent: "center",
-    height: 52,
+    // height: 52, // Removed to allow flex growth
   },
   numberButton: {
     backgroundColor: theme.colors.card,

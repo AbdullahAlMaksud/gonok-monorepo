@@ -13,6 +13,7 @@ interface CalendarHeaderProps {
   banglaYear: number;
   banglaDay?: number;
   englishDate?: Date;
+  hijriDate?: string; // New prop
   onPrevMonth: () => void;
   onNextMonth: () => void;
   onMonthYearPress?: () => void;
@@ -23,6 +24,7 @@ export function CalendarHeader({
   banglaYear,
   banglaDay,
   englishDate,
+  hijriDate,
   onPrevMonth,
   onNextMonth,
   onMonthYearPress,
@@ -32,11 +34,11 @@ export function CalendarHeader({
   // Format English date
   const englishDateStr = englishDate
     ? englishDate.toLocaleDateString("en-US", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    })
     : "";
 
   return (
@@ -54,11 +56,21 @@ export function CalendarHeader({
           {banglaDay ? `${toBanglaDigits(banglaDay)} ` : ""}
           {banglaMonth} {toBanglaDigits(banglaYear)}
         </ThemedText>
-        {englishDateStr && (
-          <ThemedText size="xs" style={styles.englishDate}>
-            {englishDateStr}
-          </ThemedText>
-        )}
+        <View style={styles.subDateRow}>
+          {englishDateStr && (
+            <ThemedText size="xs" style={styles.englishDate}>
+              {englishDateStr}
+            </ThemedText>
+          )}
+          {hijriDate && (
+            <>
+              <View style={styles.dotSeparator} />
+              <ThemedText size="xs" style={styles.hijriDate}>
+                {hijriDate}
+              </ThemedText>
+            </>
+          )}
+        </View>
       </Pressable>
 
       <Pressable onPress={onNextMonth} style={styles.navButton}>
@@ -94,8 +106,25 @@ const styles = StyleSheet.create((theme) => ({
   monthText: {
     color: theme.colors.textPrimary,
   },
-  englishDate: {
-    color: theme.colors.textMuted,
+  subDateRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 4,
     marginTop: 2,
   },
+  englishDate: {
+    color: theme.colors.textMuted,
+  },
+  hijriDate: {
+    color: theme.colors.primary, // Using primary color for Hijri to make it distinct
+  },
+  dotSeparator: {
+    width: 3,
+    height: 3,
+    borderRadius: 1.5,
+    backgroundColor: theme.colors.textMuted,
+    opacity: 0.5,
+  }
 }));
