@@ -2,10 +2,9 @@
  * ListItem Component
  * Settings list item with icon, title, and optional accessory
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, PressableProps, View, ViewStyle } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 import { Switch } from "./Switch";
 import { ThemedText } from "./ThemedText";
@@ -41,7 +40,7 @@ export function ListItem({
   disabled,
   ...props
 }: ListItemProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   return (
     <Pressable
@@ -101,7 +100,7 @@ export function ListItem({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flexDirection: "row",
     alignItems: "center",
@@ -111,18 +110,18 @@ const stylesheet = (theme: UnistylesTheme) => ({
     backgroundColor: theme.colors.card,
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.border,
-  } as ViewStyle,
+  },
   pressed: {
     backgroundColor: theme.colors.surface,
-  } as ViewStyle,
+  },
   disabled: {
     opacity: 0.5,
-  } as ViewStyle,
+  },
   leftContent: {
     flexDirection: "row",
     alignItems: "center",
     flex: 1,
-  } as ViewStyle,
+  },
   iconContainer: {
     width: 32,
     height: 32,
@@ -131,14 +130,14 @@ const stylesheet = (theme: UnistylesTheme) => ({
     alignItems: "center",
     justifyContent: "center",
     marginRight: theme.spacing[3],
-  } as ViewStyle,
+  },
   textContainer: {
     flex: 1,
     justifyContent: "center",
-  } as ViewStyle,
+  },
   rightContent: {
     flexDirection: "row",
     alignItems: "center",
     paddingLeft: theme.spacing[2],
-  } as ViewStyle,
-});
+  },
+}));

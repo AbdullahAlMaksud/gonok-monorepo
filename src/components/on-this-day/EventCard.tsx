@@ -2,11 +2,10 @@
  * Event Card Component
  * Displays a single On This Day event
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { OnThisDayEvent } from "@/src/types/onThisDay";
 import { toBanglaDigits } from "@/src/utils/banglaDate";
-import { TextStyle, View, ViewStyle } from "react-native";
+import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface EventCardProps {
@@ -15,8 +14,6 @@ interface EventCardProps {
 }
 
 export function EventCard({ event, index }: EventCardProps) {
-  const { styles } = useStyles(stylesheet);
-
   // Alternate background colors for visual variety
   const isAlternate = index % 2 === 1;
 
@@ -41,7 +38,7 @@ export function EventCard({ event, index }: EventCardProps) {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flexDirection: "row",
     backgroundColor: theme.colors.card,
@@ -49,10 +46,10 @@ const stylesheet = (theme: UnistylesTheme) => ({
     padding: theme.spacing[3],
     marginBottom: theme.spacing[2],
     ...theme.shadows.xs,
-  } as ViewStyle,
+  },
   alternateContainer: {
     backgroundColor: theme.colors.surface,
-  } as ViewStyle,
+  },
   yearBadge: {
     backgroundColor: theme.colors.primary,
     paddingHorizontal: theme.spacing[2],
@@ -61,15 +58,15 @@ const stylesheet = (theme: UnistylesTheme) => ({
     marginRight: theme.spacing[3],
     height: 28,
     justifyContent: "center",
-  } as ViewStyle,
+  },
   yearText: {
     color: "#FFFFFF",
-  } as TextStyle,
+  },
   content: {
     flex: 1,
-  } as ViewStyle,
+  },
   description: {
     color: theme.colors.textPrimary,
     lineHeight: 20,
-  } as TextStyle,
-});
+  },
+}));

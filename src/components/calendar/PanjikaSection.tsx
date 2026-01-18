@@ -3,19 +3,11 @@
  * Shows আজকের পঞ্জিকা with live data - tithi, Hijri date, sunrise/sunset, holidays
  */
 import { usePanjika } from "@/src/hooks/usePanjika";
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { toBanglaDigits } from "@/src/utils/banglaDate";
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
-import {
-  ActivityIndicator,
-  Modal,
-  Pressable,
-  TextStyle,
-  View,
-  ViewStyle,
-} from "react-native";
+import { ActivityIndicator, Modal, Pressable, View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 import { PanjikaCard } from "./PanjikaCard";
 
@@ -24,7 +16,7 @@ interface PanjikaSectionProps {
 }
 
 export function PanjikaSection({ onDetailPress }: PanjikaSectionProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
   const { data, isLoading, isOffline, isFromCache } = usePanjika();
   const [showDisclaimer, setShowDisclaimer] = useState(false);
 
@@ -186,58 +178,58 @@ export function PanjikaSection({ onDetailPress }: PanjikaSectionProps) {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     paddingHorizontal: theme.spacing[4],
     paddingTop: theme.spacing[5],
-  } as ViewStyle,
+  },
   header: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: theme.spacing[3],
-  } as ViewStyle,
+  },
   headerLeft: {
     flexDirection: "row",
     alignItems: "center",
     gap: theme.spacing[2],
-  } as ViewStyle,
+  },
   sectionTitle: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   infoButton: {
     padding: theme.spacing[1],
-  } as ViewStyle,
+  },
   offlineBadge: {
     padding: 4,
-  } as ViewStyle,
+  },
   offlineNotice: {
     backgroundColor: theme.colors.warning + "20",
     paddingHorizontal: theme.spacing[3],
     paddingVertical: theme.spacing[2],
     borderRadius: theme.radius.md,
     marginBottom: theme.spacing[3],
-  } as ViewStyle,
+  },
   offlineText: {
     color: theme.colors.warning,
-  } as TextStyle,
+  },
   loadingContainer: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: theme.spacing[6],
     gap: theme.spacing[2],
-  } as ViewStyle,
+  },
   loadingText: {
     color: theme.colors.textMuted,
-  } as TextStyle,
+  },
   modalOverlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.5)",
     justifyContent: "center",
     alignItems: "center",
     padding: theme.spacing[4],
-  } as ViewStyle,
+  },
   modalContent: {
     backgroundColor: theme.colors.background,
     borderRadius: theme.radius.xl,
@@ -245,28 +237,28 @@ const stylesheet = (theme: UnistylesTheme) => ({
     width: "100%",
     maxWidth: 340,
     alignItems: "center",
-  } as ViewStyle,
+  },
   modalTitle: {
     color: theme.colors.textPrimary,
     marginTop: theme.spacing[3],
     marginBottom: theme.spacing[3],
     textAlign: "center",
-  } as TextStyle,
+  },
   modalText: {
     color: theme.colors.textSecondary,
     textAlign: "left",
     alignSelf: "stretch",
     marginBottom: theme.spacing[2],
     lineHeight: 20,
-  } as TextStyle,
+  },
   modalButton: {
     backgroundColor: theme.colors.primary,
     paddingHorizontal: theme.spacing[6],
     paddingVertical: theme.spacing[2],
     borderRadius: theme.radius.full,
     marginTop: theme.spacing[3],
-  } as ViewStyle,
+  },
   modalButtonText: {
     color: "#FFFFFF",
-  } as TextStyle,
-});
+  },
+}));

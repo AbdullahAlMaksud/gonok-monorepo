@@ -2,9 +2,8 @@
  * Duration Input Component
  * Input fields for years, months, days
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
-import { TextInput, TextStyle, View, ViewStyle } from "react-native";
+import { TextInput, View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface DurationInputProps {
@@ -24,7 +23,7 @@ export function DurationInput({
   onMonthsChange,
   onDaysChange,
 }: DurationInputProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   return (
     <View style={styles.container}>
@@ -82,22 +81,22 @@ export function DurationInput({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     marginBottom: theme.spacing[4],
-  } as ViewStyle,
+  },
   label: {
     color: theme.colors.textSecondary,
     marginBottom: theme.spacing[2],
-  } as TextStyle,
+  },
   inputRow: {
     flexDirection: "row",
     gap: theme.spacing[3],
-  } as ViewStyle,
+  },
   inputGroup: {
     flex: 1,
     alignItems: "center",
-  } as ViewStyle,
+  },
   input: {
     backgroundColor: theme.colors.card,
     borderRadius: theme.radius.lg,
@@ -109,9 +108,9 @@ const stylesheet = (theme: UnistylesTheme) => ({
     color: theme.colors.textPrimary,
     width: "100%",
     ...theme.shadows.xs,
-  } as TextStyle,
+  },
   inputLabel: {
     color: theme.colors.textSecondary,
     marginTop: theme.spacing[2],
-  } as TextStyle,
-});
+  },
+}));

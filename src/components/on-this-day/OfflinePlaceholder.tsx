@@ -2,10 +2,9 @@
  * Offline Placeholder Component
  * Shows when internet is not available
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
-import { Pressable, TextStyle, View, ViewStyle } from "react-native";
+import { Pressable, View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface OfflinePlaceholderProps {
@@ -13,7 +12,7 @@ interface OfflinePlaceholderProps {
 }
 
 export function OfflinePlaceholder({ onRetry }: OfflinePlaceholderProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   return (
     <View style={styles.container}>
@@ -45,14 +44,14 @@ export function OfflinePlaceholder({ onRetry }: OfflinePlaceholderProps) {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: theme.spacing[6],
     paddingVertical: theme.spacing[8],
-  } as ViewStyle,
+  },
   iconContainer: {
     width: 120,
     height: 120,
@@ -61,18 +60,18 @@ const stylesheet = (theme: UnistylesTheme) => ({
     alignItems: "center",
     justifyContent: "center",
     marginBottom: theme.spacing[4],
-  } as ViewStyle,
+  },
   title: {
     color: theme.colors.textPrimary,
     textAlign: "center",
     marginBottom: theme.spacing[2],
-  } as TextStyle,
+  },
   description: {
     color: theme.colors.textSecondary,
     textAlign: "center",
     lineHeight: 22,
     marginBottom: theme.spacing[4],
-  } as TextStyle,
+  },
   retryButton: {
     flexDirection: "row",
     alignItems: "center",
@@ -82,8 +81,8 @@ const stylesheet = (theme: UnistylesTheme) => ({
     paddingVertical: theme.spacing[3],
     borderRadius: theme.radius.full,
     ...theme.shadows.sm,
-  } as ViewStyle,
+  },
   retryText: {
     color: "#FFFFFF",
-  } as TextStyle,
-});
+  },
+}));

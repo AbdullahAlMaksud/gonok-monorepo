@@ -2,9 +2,9 @@
  * Tab Navigation Layout
  * Bottom tab bar with 5 tabs: Calendar, Calculator, Date Tool, Unit Converter, Settings
  */
-import { useTheme } from "@/src/lib/ThemeProvider";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
+import { UnistylesRuntime } from "react-native-unistyles";
 
 type TabIconProps = {
   name: keyof typeof Ionicons.glyphMap;
@@ -17,7 +17,7 @@ function TabIcon({ name, color, size }: TabIconProps) {
 }
 
 export default function TabLayout() {
-  const { theme } = useTheme();
+  const theme = UnistylesRuntime.getTheme();
 
   return (
     <Tabs

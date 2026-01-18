@@ -3,12 +3,10 @@
  * Complete unit conversion - Bangla focused
  */
 import { Header } from "@/src/components/common/Header";
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import * as React from "react";
-import { Pressable, TextStyle, View, ViewStyle } from "react-native";
+import { Pressable, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
@@ -25,6 +23,7 @@ import {
   TemperatureUnitConfig,
   unitCategories,
 } from "@/src/config/units";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 // All categories with Bangla names
 const allCategories = [
@@ -43,7 +42,7 @@ const allCategories = [
 ];
 
 export default function UnitConverterScreen() {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
   const router = useRouter();
 
   // State
@@ -241,28 +240,28 @@ export default function UnitConverterScreen() {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
-  } as ViewStyle,
+  },
   header: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     paddingHorizontal: theme.spacing[2],
     paddingVertical: theme.spacing[2],
-  } as ViewStyle,
+  },
   headerButton: {
     padding: theme.spacing[2],
-  } as ViewStyle,
+  },
   headerTitle: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   body: {
     flex: 1,
     paddingHorizontal: theme.spacing[4],
     justifyContent: "center",
     gap: theme.spacing[2],
-  } as ViewStyle,
-});
+  },
+}));

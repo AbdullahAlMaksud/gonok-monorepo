@@ -2,18 +2,15 @@
  * Swap Button Component
  * Compact floating button to swap input/output units
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
-import { Pressable, ViewStyle } from "react-native";
+import { Pressable } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 interface SwapButtonProps {
   onPress: () => void;
 }
 
 export function SwapButton({ onPress }: SwapButtonProps) {
-  const { styles } = useStyles(stylesheet);
-
   return (
     <Pressable
       onPress={onPress}
@@ -24,7 +21,7 @@ export function SwapButton({ onPress }: SwapButtonProps) {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   button: {
     width: 40,
     height: 40,
@@ -36,9 +33,9 @@ const stylesheet = (theme: UnistylesTheme) => ({
     marginVertical: -theme.spacing[2],
     zIndex: 10,
     ...theme.shadows.md,
-  } as ViewStyle,
+  },
   pressed: {
     opacity: 0.8,
     transform: [{ scale: 0.95 }],
-  } as ViewStyle,
-});
+  },
+}));

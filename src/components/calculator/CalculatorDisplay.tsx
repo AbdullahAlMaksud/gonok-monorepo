@@ -2,10 +2,9 @@
  * Calculator Display Component
  * Shows result only (no expression line)
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { toBanglaDigits } from "@/src/utils/banglaDate";
-import { TextStyle, View, ViewStyle } from "react-native";
+import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface CalculatorDisplayProps {
@@ -51,8 +50,6 @@ export function CalculatorDisplay({
   result,
   useBangla = false,
 }: CalculatorDisplayProps) {
-  const { styles } = useStyles(stylesheet);
-
   const displayResult = formatResult(result, useBangla) || "0";
 
   return (
@@ -64,16 +61,16 @@ export function CalculatorDisplay({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     paddingHorizontal: theme.spacing[6],
     paddingVertical: theme.spacing[4],
     alignItems: "flex-end",
     justifyContent: "center",
-  } as ViewStyle,
+  },
   result: {
     color: theme.colors.textPrimary,
     fontSize: 48,
     lineHeight: 56,
-  } as TextStyle,
-});
+  },
+}));

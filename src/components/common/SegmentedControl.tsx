@@ -2,9 +2,8 @@
  * SegmentedControl Component
  * Tab-like segmented control for mode switching
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Pressable, View, ViewStyle } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 import { ThemedText } from "./ThemedText";
 
@@ -30,8 +29,6 @@ export function SegmentedControl({
   onValueChange,
   style,
 }: SegmentedControlProps) {
-  const { styles } = useStyles(stylesheet);
-
   return (
     <View style={[styles.container, style]}>
       {options.map((option) => {
@@ -58,13 +55,13 @@ export function SegmentedControl({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flexDirection: "row",
     backgroundColor: theme.colors.surface,
     borderRadius: theme.radius.lg,
     padding: theme.spacing[1],
-  } as ViewStyle,
+  },
   segment: {
     flex: 1,
     paddingVertical: theme.spacing[2],
@@ -72,15 +69,15 @@ const stylesheet = (theme: UnistylesTheme) => ({
     borderRadius: theme.radius.md,
     alignItems: "center",
     justifyContent: "center",
-  } as ViewStyle,
+  },
   segmentSelected: {
     backgroundColor: theme.colors.card,
     ...theme.shadows.xs,
-  } as ViewStyle,
+  },
   label: {
     color: theme.colors.textSecondary,
   },
   labelSelected: {
     color: theme.colors.primary,
   },
-});
+}));

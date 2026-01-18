@@ -1,1 +1,1 @@
-// HOC exports - placeholder for future use
+export * from "./withUniTheme";

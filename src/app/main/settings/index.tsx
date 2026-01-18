@@ -2,21 +2,12 @@
  * Settings Screen
  * App customization: fonts, font size, theme, notifications
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { useTheme } from "@/src/lib/ThemeProvider";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import * as React from "react";
-import {
-  Pressable,
-  ScrollView,
-  Switch,
-  TextStyle,
-  View,
-  ViewStyle,
-} from "react-native";
+import { Pressable, ScrollView, Switch, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 import { Header } from "@/src/components/common/Header";
 import { ThemedText } from "@/src/components/common/ThemedText";
@@ -27,8 +18,7 @@ import {
 } from "@/src/store/settingsStore";
 
 export default function SettingsScreen() {
-  const { styles, theme } = useStyles(stylesheet);
-  const { isDarkMode, toggleDarkMode } = useTheme();
+  const theme = UnistylesRuntime.getTheme();
   const router = useRouter();
 
   // Settings state
@@ -39,7 +29,12 @@ export default function SettingsScreen() {
     setFontFamily,
     setFontSize,
     toggleHolidayAlerts,
+    themeMode,
+    setThemeMode,
   } = useSettingsStore();
+
+  const isDarkMode = themeMode === "dark";
+  const toggleDarkMode = () => setThemeMode(isDarkMode ? "light" : "dark");
 
   return (
     <SafeAreaView
@@ -342,50 +337,50 @@ export default function SettingsScreen() {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flex: 1,
     backgroundColor: theme.colors.surface,
-  } as ViewStyle,
+  },
   // Removed old header styles as we use the component now
   headerButton: {
     minWidth: 80, // Kept for back button spacing
-  } as ViewStyle,
+  },
   backText: {
     color: theme.colors.primary,
-  } as TextStyle,
+  },
   section: {
     marginTop: theme.spacing[4],
-  } as ViewStyle,
+  },
   sectionTitle: {
     color: theme.colors.primary,
     textTransform: "uppercase",
     letterSpacing: 1,
     paddingHorizontal: theme.spacing[4],
     marginBottom: theme.spacing[2],
-  } as TextStyle,
+  },
   settingCard: {
     backgroundColor: theme.colors.background,
     paddingHorizontal: theme.spacing[4],
     paddingVertical: theme.spacing[3],
     borderBottomWidth: 1,
     borderBottomColor: theme.colors.border,
-  } as ViewStyle,
+  },
   settingRow: {
     flexDirection: "row",
     alignItems: "center",
     marginBottom: theme.spacing[2],
-  } as ViewStyle,
+  },
   settingRowLeft: {
     flexDirection: "row",
     alignItems: "center",
     flex: 1,
-  } as ViewStyle,
+  },
   toggleRow: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-  } as ViewStyle,
+  },
   settingIcon: {
     width: 32,
     height: 32,
@@ -394,16 +389,16 @@ const stylesheet = (theme: UnistylesTheme) => ({
     alignItems: "center",
     justifyContent: "center",
     marginRight: theme.spacing[3],
-  } as ViewStyle,
+  },
   settingLabel: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   optionsRow: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: theme.spacing[2],
     marginTop: theme.spacing[1],
-  } as ViewStyle,
+  },
   optionButton: {
     backgroundColor: theme.colors.surface,
     paddingHorizontal: theme.spacing[3],
@@ -411,26 +406,26 @@ const stylesheet = (theme: UnistylesTheme) => ({
     borderRadius: theme.radius.full,
     borderWidth: 1,
     borderColor: theme.colors.border,
-  } as ViewStyle,
+  },
   optionButtonActive: {
     backgroundColor: theme.colors.primary,
     borderColor: theme.colors.primary,
-  } as ViewStyle,
+  },
   optionText: {
     color: theme.colors.textSecondary,
-  } as TextStyle,
+  },
   optionTextActive: {
     color: "#FFFFFF",
-  } as TextStyle,
+  },
   footer: {
     alignItems: "center",
     paddingVertical: theme.spacing[8],
-  } as ViewStyle,
+  },
   footerText: {
     color: theme.colors.textSecondary,
-  } as TextStyle,
+  },
   versionText: {
     color: theme.colors.textMuted,
     marginTop: theme.spacing[1],
-  } as TextStyle,
-});
+  },
+}));

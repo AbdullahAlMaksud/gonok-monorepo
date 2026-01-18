@@ -2,10 +2,9 @@
  * Calculator Keypad Component
  * Full keypad layout - Bangla focused
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { toBanglaDigits } from "@/src/utils/banglaDate";
-import { View, ViewStyle } from "react-native";
+import { View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 import { CalculatorButton } from "./CalculatorButton";
 
 interface CalculatorKeypadProps {
@@ -37,8 +36,6 @@ export function CalculatorKeypad({
   onMenuPress,
   useBangla = false,
 }: CalculatorKeypadProps) {
-  const { styles } = useStyles(stylesheet);
-
   return (
     <View style={styles.container}>
       {/* Row 1: AC, Backspace, %, Menu */}
@@ -138,7 +135,7 @@ export function CalculatorKeypad({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     backgroundColor: theme.colors.surface,
     borderTopLeftRadius: theme.radius.xl,
@@ -146,8 +143,8 @@ const stylesheet = (theme: UnistylesTheme) => ({
     paddingHorizontal: theme.spacing[2],
     paddingTop: theme.spacing[2],
     paddingBottom: theme.spacing[2],
-  } as ViewStyle,
+  },
   row: {
     flexDirection: "row",
-  } as ViewStyle,
-});
+  },
+}));

@@ -2,25 +2,35 @@
  * Header Component
  * Reusable header with customized left icon, centered title, and fixed settings button
  */
-import { useTheme } from "@/src/lib/ThemeProvider";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React, { ReactNode } from "react";
 import { Pressable, StatusBar, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "./ThemedText";
 
 interface HeaderProps {
   /** Title text to display in the center */
   title: string;
   /** Custom icon element to display on the left */
-  leftIcon: ReactNode;
+  leftIcon?: ReactNode;
   /** Optional custom action for the settings button */
   onSettingsPress?: () => void;
+  /** Show back button */
+  showBack?: boolean;
+  /** Back button handler */
+  onBackPress?: () => void;
 }
 
-export function Header({ title, leftIcon, onSettingsPress }: HeaderProps) {
-  const { theme } = useTheme();
+export function Header({
+  title,
+  leftIcon,
+  onSettingsPress,
+  showBack,
+  onBackPress,
+}: HeaderProps) {
+  const theme = UnistylesRuntime.getTheme();
   const insets = useSafeAreaInsets();
 
   const handleSettingsPress = () => {
@@ -28,6 +38,14 @@ export function Header({ title, leftIcon, onSettingsPress }: HeaderProps) {
       onSettingsPress();
     } else {
       router.push("/main/settings");
+    }
+  };
+
+  const handleBackPress = () => {
+    if (onBackPress) {
+      onBackPress();
+    } else {
+      router.back();
     }
   };
 
@@ -48,7 +66,15 @@ export function Header({ title, leftIcon, onSettingsPress }: HeaderProps) {
           },
         ]}
       >
-        <View style={styles.leftContainer}>{leftIcon}</View>
+        <View style={styles.leftContainer}>
+          {showBack ? (
+            <Pressable onPress={handleBackPress} style={styles.backButton}>
+              <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+            </Pressable>
+          ) : (
+            leftIcon
+          )}
+        </View>
 
         <View style={styles.centerContainer}>
           <ThemedText
@@ -102,6 +128,9 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   settingsButton: {
+    padding: 4,
+  },
+  backButton: {
     padding: 4,
   },
 });

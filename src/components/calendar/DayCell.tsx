@@ -2,10 +2,9 @@
  * Day Cell Component
  * Individual calendar day with Bangla number on top, English below
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { toBanglaDigits } from "@/src/utils/banglaDate";
-import { Pressable, TextStyle, View, ViewStyle } from "react-native";
+import { Pressable, View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface DayCellProps {
@@ -27,8 +26,6 @@ export function DayCell({
   isHoliday,
   onPress,
 }: DayCellProps) {
-  const { styles } = useStyles(stylesheet);
-
   const isHighlighted = isToday || isSelected;
 
   return (
@@ -81,44 +78,44 @@ export function DayCell({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
     paddingVertical: theme.spacing[1],
     minHeight: 44,
-  } as ViewStyle,
+  },
   pressed: {
     opacity: 0.7,
-  } as ViewStyle,
+  },
   banglaContainer: {
     width: 32,
     height: 32,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 16,
-  } as ViewStyle,
+  },
   highlightedCircle: {
     backgroundColor: theme.colors.primary,
-  } as ViewStyle,
+  },
   banglaText: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   weekendText: {
     color: theme.colors.weekendText,
-  } as TextStyle,
+  },
   highlightedText: {
     color: "#FFFFFF",
-  } as TextStyle,
+  },
   englishText: {
     color: theme.colors.textMuted,
     marginTop: 2,
     fontSize: 11,
-  } as TextStyle,
+  },
   highlightedSubText: {
     color: theme.colors.primary,
-  } as TextStyle,
+  },
   holidayDot: {
     position: "absolute",
     top: 4,
@@ -127,5 +124,5 @@ const stylesheet = (theme: UnistylesTheme) => ({
     height: 5,
     borderRadius: 2.5,
     backgroundColor: theme.colors.holiday,
-  } as ViewStyle,
-});
+  },
+}));

@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Gonok",
-    "slug": "Gonok",
+    "slug": "GonokApp",
     "version": "0.0.2",
     "orientation": "portrait",
     "icon": "./src/assets/images/icon.png",
@@ -9,7 +9,8 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.abdullahalmaksud.gonok"
     },
     "android": {
       "adaptiveIcon": {

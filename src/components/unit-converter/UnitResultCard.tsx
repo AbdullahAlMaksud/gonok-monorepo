@@ -2,12 +2,11 @@
  * Unit Result Card Component
  * Compact result card with copy button
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { toBanglaDigits } from "@/src/utils/banglaDate";
 import { Ionicons } from "@expo/vector-icons";
 import * as Clipboard from "expo-clipboard";
-import { Alert, Pressable, TextStyle, View, ViewStyle } from "react-native";
+import { Alert, Pressable, View } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 import { UnitSelector } from "./UnitSelector";
 
@@ -51,7 +50,7 @@ export function UnitResultCard({
   onUnitChange,
   conversionHint,
 }: UnitResultCardProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   const selectedUnit = units.find((u) => u.id === selectedUnitId);
 
@@ -110,43 +109,43 @@ export function UnitResultCard({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     backgroundColor: theme.colors.card,
     borderRadius: theme.radius.lg,
     padding: theme.spacing[3],
     ...theme.shadows.sm,
-  } as ViewStyle,
+  },
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: theme.spacing[1],
-  } as ViewStyle,
+  },
   label: {
     color: theme.colors.textMuted,
     textTransform: "uppercase",
     letterSpacing: 1,
-  } as TextStyle,
+  },
   valueRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-end",
     marginBottom: theme.spacing[2],
-  } as ViewStyle,
+  },
   value: {
     fontSize: 26,
     color: theme.colors.primary,
     lineHeight: 32,
-  } as TextStyle,
+  },
   symbolContainer: {
     flexDirection: "row",
     alignItems: "center",
     gap: theme.spacing[1],
-  } as ViewStyle,
+  },
   symbol: {
     color: theme.colors.primary,
-  } as TextStyle,
+  },
   actionsRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -154,7 +153,7 @@ const stylesheet = (theme: UnistylesTheme) => ({
     paddingTop: theme.spacing[2],
     borderTopWidth: 1,
     borderTopColor: theme.colors.border,
-  } as ViewStyle,
+  },
   actionButton: {
     flexDirection: "row",
     alignItems: "center",
@@ -163,11 +162,11 @@ const stylesheet = (theme: UnistylesTheme) => ({
     paddingHorizontal: theme.spacing[2],
     paddingVertical: theme.spacing[1],
     borderRadius: theme.radius.full,
-  } as ViewStyle,
+  },
   actionText: {
     color: theme.colors.textSecondary,
-  } as TextStyle,
+  },
   hint: {
     color: theme.colors.textMuted,
-  } as TextStyle,
-});
+  },
+}));

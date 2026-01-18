@@ -2,10 +2,9 @@
  * Calculator Button Component
  * Individual calculator button with different variants
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons } from "@expo/vector-icons";
-import { Pressable, Text, TextStyle, ViewStyle } from "react-native";
+import { Pressable, Text } from "react-native";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 type ButtonVariant = "number" | "operator" | "function" | "equals" | "action";
 
@@ -24,7 +23,7 @@ export function CalculatorButton({
   onPress,
   wide = false,
 }: CalculatorButtonProps) {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
 
   const getButtonStyle = () => {
     switch (variant) {
@@ -79,7 +78,7 @@ export function CalculatorButton({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   button: {
     flex: 1,
     margin: 4,
@@ -87,35 +86,35 @@ const stylesheet = (theme: UnistylesTheme) => ({
     alignItems: "center",
     justifyContent: "center",
     height: 52,
-  } as ViewStyle,
+  },
   numberButton: {
     backgroundColor: theme.colors.card,
     ...theme.shadows.xs,
-  } as ViewStyle,
+  },
   operatorButton: {
     backgroundColor: "#E8F5E9",
-  } as ViewStyle,
+  },
   functionButton: {
     backgroundColor: theme.colors.card,
     ...theme.shadows.xs,
-  } as ViewStyle,
+  },
   equalsButton: {
     backgroundColor: theme.colors.primary,
     flex: 2,
-  } as ViewStyle,
+  },
   actionButton: {
     backgroundColor: theme.colors.card,
     ...theme.shadows.xs,
-  } as ViewStyle,
+  },
   wideButton: {
     flex: 2,
-  } as ViewStyle,
+  },
   pressed: {
     opacity: 0.7,
     transform: [{ scale: 0.96 }],
-  } as ViewStyle,
+  },
   buttonText: {
     fontFamily: "July-Bold",
     fontSize: 24,
-  } as TextStyle,
-});
+  },
+}));

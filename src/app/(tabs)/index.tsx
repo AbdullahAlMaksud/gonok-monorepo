@@ -2,19 +2,12 @@
  * Home Screen
  * Main dashboard with today's date, quick actions, and highlights
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import {
-  Pressable,
-  ScrollView,
-  TextStyle,
-  View,
-  ViewStyle,
-} from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 import { ThemedText } from "@/src/components/common/ThemedText";
 import { OnThisDaySection } from "@/src/components/on-this-day";
@@ -27,7 +20,7 @@ import {
 } from "@/src/utils/banglaDate";
 
 export default function HomeScreen() {
-  const { styles, theme } = useStyles(stylesheet);
+  const theme = UnistylesRuntime.getTheme();
   const router = useRouter();
   const insets = useSafeAreaInsets();
 
@@ -255,14 +248,14 @@ export default function HomeScreen() {
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
-  } as ViewStyle,
+  },
   scrollContent: {
     paddingBottom: theme.spacing[20],
-  } as ViewStyle,
+  },
 
   // Home Header
   homeHeader: {
@@ -271,18 +264,18 @@ const stylesheet = (theme: UnistylesTheme) => ({
     justifyContent: "space-between",
     paddingHorizontal: 16,
     paddingBottom: 12,
-  } as ViewStyle,
+  },
   homeHeaderIcon: {
     padding: 4,
-  } as ViewStyle,
+  },
   homeHeaderCenter: {
     flex: 1,
-  } as ViewStyle,
+  },
   homeHeaderTitle: {
     color: "#FFFFFF",
     textTransform: "uppercase",
     letterSpacing: 1,
-  } as TextStyle,
+  },
 
   // Date Header Section
   dateHeaderSection: {
@@ -291,34 +284,34 @@ const stylesheet = (theme: UnistylesTheme) => ({
     paddingBottom: theme.spacing[6],
     borderBottomLeftRadius: 24,
     borderBottomRightRadius: 24,
-  } as ViewStyle,
+  },
   dateSubtitle: {
     color: "rgba(255,255,255,0.8)",
     textAlign: "center",
     marginBottom: theme.spacing[1],
-  } as TextStyle,
+  },
   banglaBigDate: {
     color: "#FFFFFF",
     fontSize: 48,
     height: 30,
     textAlign: "center",
     marginBottom: theme.spacing[3],
-  } as TextStyle,
+  },
   dateChipsRow: {
     flexDirection: "row",
     justifyContent: "center",
     gap: theme.spacing[2],
     marginBottom: theme.spacing[4],
-  } as ViewStyle,
+  },
   dateChip: {
     backgroundColor: "rgba(255,255,255,0.2)",
     paddingHorizontal: theme.spacing[4],
     paddingVertical: theme.spacing[2],
     borderRadius: theme.radius.full,
-  } as ViewStyle,
+  },
   dateChipText: {
     color: "#FFFFFF",
-  } as TextStyle,
+  },
 
   // Sun Times Card
   sunTimesCard: {
@@ -331,39 +324,39 @@ const stylesheet = (theme: UnistylesTheme) => ({
     paddingHorizontal: theme.spacing[4],
     marginHorizontal: theme.spacing[2],
     ...theme.shadows.md,
-  } as ViewStyle,
+  },
   sunTimeItem: {
     flexDirection: "row",
     alignItems: "center",
     flex: 1,
     justifyContent: "center",
     gap: theme.spacing[2],
-  } as ViewStyle,
+  },
   sunTimeTextContainer: {
     alignItems: "flex-start",
-  } as ViewStyle,
+  },
   sunTimeLabel: {
     color: theme.colors.textMuted,
-  } as TextStyle,
+  },
   sunTimeValue: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   sunTimeDivider: {
     width: 1,
     height: 40,
     backgroundColor: theme.colors.border,
     marginHorizontal: theme.spacing[3],
-  } as ViewStyle,
+  },
   dayLengthContainer: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: theme.spacing[1],
     marginTop: theme.spacing[3],
-  } as ViewStyle,
+  },
   dayLengthText: {
     color: "rgba(255,255,255,0.8)",
-  } as TextStyle,
+  },
 
   // Quick Actions
   quickActionsContainer: {
@@ -372,11 +365,11 @@ const stylesheet = (theme: UnistylesTheme) => ({
     justifyContent: "space-around",
     paddingHorizontal: theme.spacing[4],
     paddingVertical: theme.spacing[5],
-  } as ViewStyle,
+  },
   quickActionItem: {
     alignItems: "center",
     width: "18%",
-  } as ViewStyle,
+  },
   quickActionIconContainer: {
     width: 56,
     height: 56,
@@ -386,11 +379,11 @@ const stylesheet = (theme: UnistylesTheme) => ({
     justifyContent: "center",
     marginBottom: theme.spacing[1],
     ...theme.shadows.sm,
-  } as ViewStyle,
+  },
   quickActionLabel: {
     color: theme.colors.textSecondary,
     textAlign: "center",
-  } as TextStyle,
+  },
 
   // Info Cards
   infoCardsRow: {
@@ -398,22 +391,22 @@ const stylesheet = (theme: UnistylesTheme) => ({
     paddingHorizontal: theme.spacing[4],
     gap: theme.spacing[3],
     marginBottom: theme.spacing[4],
-  } as ViewStyle,
+  },
   infoCard: {
     flex: 1,
     borderRadius: theme.radius.xl,
     padding: theme.spacing[4],
-  } as ViewStyle,
+  },
   infoCardHeader: {
     flexDirection: "row",
     alignItems: "center",
     gap: theme.spacing[1],
     marginBottom: theme.spacing[2],
-  } as ViewStyle,
+  },
   infoCardLabel: {
     color: theme.colors.textMuted,
-  } as TextStyle,
+  },
   infoCardValue: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
-});
+  },
+}));

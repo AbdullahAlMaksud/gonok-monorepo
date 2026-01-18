@@ -2,14 +2,13 @@
  * Button Component
  * Primary, secondary, and outline button variants
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import {
   ActivityIndicator,
   Pressable,
   PressableProps,
   ViewStyle,
 } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
 import { ThemedText } from "./ThemedText";
 
@@ -41,7 +40,6 @@ export function Button({
   style,
   ...props
 }: ButtonProps) {
-  const { styles } = useStyles(stylesheet);
   const isDisabled = disabled || loading;
 
   return (
@@ -89,51 +87,51 @@ export function Button({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   base: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     borderRadius: theme.radius.lg,
-  } as ViewStyle,
+  },
   // Variants
   variant_primary: {
     backgroundColor: theme.colors.primary,
-  } as ViewStyle,
+  },
   variant_secondary: {
     backgroundColor: theme.colors.primarySoft,
-  } as ViewStyle,
+  },
   variant_outline: {
     backgroundColor: "transparent",
     borderWidth: 1,
     borderColor: theme.colors.primary,
-  } as ViewStyle,
+  },
   variant_ghost: {
     backgroundColor: "transparent",
-  } as ViewStyle,
+  },
   // Sizes
   size_sm: {
     paddingVertical: theme.spacing[2],
     paddingHorizontal: theme.spacing[3],
-  } as ViewStyle,
+  },
   size_md: {
     paddingVertical: theme.spacing[3],
     paddingHorizontal: theme.spacing[4],
-  } as ViewStyle,
+  },
   size_lg: {
     paddingVertical: theme.spacing[4],
     paddingHorizontal: theme.spacing[6],
-  } as ViewStyle,
+  },
   // States
   fullWidth: {
     width: "100%",
-  } as ViewStyle,
+  },
   pressed: {
     opacity: 0.8,
-  } as ViewStyle,
+  },
   disabled: {
     opacity: 0.5,
-  } as ViewStyle,
+  },
   // Text styles
   text: {},
   textPrimary: {
@@ -148,4 +146,4 @@ const stylesheet = (theme: UnistylesTheme) => ({
   textGhost: {
     color: theme.colors.primary,
   },
-});
+}));

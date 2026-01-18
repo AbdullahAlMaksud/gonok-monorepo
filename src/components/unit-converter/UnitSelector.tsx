@@ -1,17 +1,9 @@
 /**
  * Unit Selector Dropdown Component
  */
-import { useStyles } from "@/src/hooks/useStyles";
-import { UnistylesTheme } from "@/src/lib/unistyles";
 import { useState } from "react";
-import {
-  FlatList,
-  Modal,
-  Pressable,
-  TextStyle,
-  View,
-  ViewStyle,
-} from "react-native";
+import { FlatList, Modal, Pressable, View } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 import { ThemedText } from "../common/ThemedText";
 
 interface UnitOption {
@@ -31,7 +23,6 @@ export function UnitSelector({
   selectedId,
   onSelect,
 }: UnitSelectorProps) {
-  const { styles } = useStyles(stylesheet);
   const [modalVisible, setModalVisible] = useState(false);
 
   const selectedUnit = units.find((u) => u.id === selectedId);
@@ -110,7 +101,7 @@ export function UnitSelector({
   );
 }
 
-const stylesheet = (theme: UnistylesTheme) => ({
+const styles = StyleSheet.create((theme) => ({
   selector: {
     flexDirection: "row",
     alignItems: "center",
@@ -120,32 +111,32 @@ const stylesheet = (theme: UnistylesTheme) => ({
     borderWidth: 1,
     borderColor: theme.colors.border,
     gap: theme.spacing[1],
-  } as ViewStyle,
+  },
   pressed: {
     opacity: 0.8,
-  } as ViewStyle,
+  },
   selectorText: {
     color: theme.colors.white,
-  } as TextStyle,
+  },
   modalOverlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.5)",
     justifyContent: "center",
     alignItems: "center",
     padding: theme.spacing[6],
-  } as ViewStyle,
+  },
   modalContent: {
     backgroundColor: theme.colors.card,
     borderRadius: theme.radius.xl,
     padding: theme.spacing[4],
     maxHeight: "70%",
     width: "100%",
-  } as ViewStyle,
+  },
   modalTitle: {
     color: theme.colors.textPrimary,
     marginBottom: theme.spacing[3],
     textAlign: "center",
-  } as TextStyle,
+  },
   optionItem: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -154,17 +145,17 @@ const stylesheet = (theme: UnistylesTheme) => ({
     paddingHorizontal: theme.spacing[3],
     borderRadius: theme.radius.md,
     marginBottom: theme.spacing[1],
-  } as ViewStyle,
+  },
   selectedOption: {
     backgroundColor: "#E8F5E9",
-  } as ViewStyle,
+  },
   optionText: {
     color: theme.colors.textPrimary,
-  } as TextStyle,
+  },
   selectedOptionText: {
     color: theme.colors.primary,
-  } as TextStyle,
+  },
   symbolText: {
     color: theme.colors.textSecondary,
-  } as TextStyle,
-});
+  },
+}));
