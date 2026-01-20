@@ -181,7 +181,7 @@ export default function UnitConverterScreen() {
   return (
     <SafeAreaView
       style={[styles.container, { backgroundColor: theme.colors.background }]}
-      edges={["left", "right", "bottom"]}
+      edges={["left", "right"]}
     >
       {/* Header */}
       <Header

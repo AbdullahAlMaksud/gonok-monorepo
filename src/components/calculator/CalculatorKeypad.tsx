@@ -15,6 +15,7 @@ interface CalculatorKeypadProps {
   onPercent: () => void;
   onEquals: () => void;
   onMenuPress?: () => void;
+  onToggleLanguage?: () => void;
   useBangla?: boolean;
 }
 
@@ -33,28 +34,49 @@ export function CalculatorKeypad({
   onBackspace,
   onPercent,
   onEquals,
-  onMenuPress,
+  onMenuPress, // Unused
+  onToggleLanguage,
   useBangla = false,
 }: CalculatorKeypadProps) {
   return (
     <View style={styles.container}>
-      {/* Row 1: AC, Backspace, %, Menu */}
+      {/* Row 1: AC, (, ), Backspace */}
       <View style={styles.row}>
         <CalculatorButton label="AC" variant="action" onPress={onClear} />
         <CalculatorButton
-          icon="backspace-outline"
+          label="("
           variant="function"
-          onPress={onBackspace}
+          onPress={() => onOperatorPress("(")}
         />
-        <CalculatorButton label="%" variant="function" onPress={onPercent} />
         <CalculatorButton
-          icon="menu"
-          variant="operator"
-          onPress={onMenuPress || (() => { })}
+          label=")"
+          variant="function"
+          onPress={() => onOperatorPress(")")}
+        />
+        <CalculatorButton
+          icon="backspace-outline"
+          variant="action"
+          onPress={onBackspace}
         />
       </View>
 
-      {/* Row 2: 7, 8, 9, × */}
+      {/* Row 2: Lang (Wide), %, ÷ */}
+      <View style={styles.row}>
+        <CalculatorButton
+          label={useBangla ? "EN" : "BN"}
+          variant="function"
+          onPress={() => onToggleLanguage && onToggleLanguage()}
+          wide
+        />
+        <CalculatorButton label="%" variant="function" onPress={onPercent} />
+        <CalculatorButton
+          label="÷"
+          variant="operator"
+          onPress={() => onOperatorPress("/")}
+        />
+      </View>
+
+      {/* Row 3: 7, 8, 9, × */}
       <View style={styles.row}>
         <CalculatorButton
           label={getDigitLabel("7", useBangla)}
@@ -75,7 +97,7 @@ export function CalculatorKeypad({
         />
       </View>
 
-      {/* Row 3: 4, 5, 6, - */}
+      {/* Row 4: 4, 5, 6, - */}
       <View style={styles.row}>
         <CalculatorButton
           label={getDigitLabel("4", useBangla)}
@@ -96,7 +118,7 @@ export function CalculatorKeypad({
         />
       </View>
 
-      {/* Row 4: 1, 2, 3, + */}
+      {/* Row 5: 1, 2, 3, + */}
       <View style={styles.row}>
         <CalculatorButton
           label={getDigitLabel("1", useBangla)}
@@ -117,18 +139,21 @@ export function CalculatorKeypad({
         />
       </View>
 
-      {/* Row 5: ., 0, = (wide) */}
+      {/* Row 6: 0, ., = (Wide) */}
       <View style={styles.row}>
-        <CalculatorButton label="." onPress={() => onNumberPress(".")} />
         <CalculatorButton
           label={getDigitLabel("0", useBangla)}
           onPress={() => onNumberPress("0")}
         />
         <CalculatorButton
-          icon="reorder-two"
+          label="."
+          onPress={() => onNumberPress(".")}
+        />
+        <CalculatorButton
+          label="="
           variant="equals"
-          wide
           onPress={onEquals}
+          wide
         />
       </View>
     </View>

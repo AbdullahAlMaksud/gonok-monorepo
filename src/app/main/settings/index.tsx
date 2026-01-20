@@ -5,7 +5,7 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import * as React from "react";
-import { Pressable, ScrollView, Switch, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
@@ -207,7 +207,7 @@ export default function SettingsScreen() {
             </View>
 
             {/* Holiday Alerts */}
-            <View style={styles.settingCard}>
+            {/* <View style={styles.settingCard}>
               <View style={styles.toggleRow}>
                 <View style={styles.settingRowLeft}>
                   <View style={styles.settingIcon}>
@@ -235,7 +235,7 @@ export default function SettingsScreen() {
                   thumbColor="#FFFFFF"
                 />
               </View>
-            </View>
+            </View> */}
           </View>
 
           {/* Info Section */}

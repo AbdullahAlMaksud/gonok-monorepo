@@ -2,6 +2,7 @@
  * Calculator Screen
  * Full calculator with Bangla digit support
  */
+import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -11,15 +12,14 @@ import {
   CalculatorKeypad,
 } from "@/src/components/calculator";
 import { Header } from "@/src/components/common/Header";
-import { ThemedText } from "@/src/components/common/ThemedText";
 import { useCalculatorStore } from "@/src/store/calculatorStore";
 import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 export default function CalculatorScreen() {
   const theme = UnistylesRuntime.getTheme();
-  const [useBangla, setUseBangla] = useState(false);
+  const [useBangla, setUseBangla] = useState(true);
 
-  const { display, append, clear, backspace, calculate } = useCalculatorStore();
+  const { display, lastExpression, append, clear, backspace, calculate } = useCalculatorStore();
 
   // Handle percent calculation
   const handlePercent = () => {
@@ -35,19 +35,17 @@ export default function CalculatorScreen() {
   return (
     <SafeAreaView
       style={[styles.container, { backgroundColor: theme.colors.background }]}
-      edges={["left", "right", "bottom"]}
+      edges={["left", "right"]}
     >
       {/* Header */}
       <Header
         title="ক্যালকুলেটর"
         leftIcon={
           <Pressable
-            onPress={() => setUseBangla(!useBangla)}
+            onPress={clear}
             style={{ padding: 8 }}
           >
-            <ThemedText weight="bold" style={{ color: "#FFFFFF" }}>
-              {useBangla ? "EN" : "BN"}
-            </ThemedText>
+            <Ionicons name="calculator-outline" size={24} color="#FFFFFF" />
           </Pressable>
         }
       />
@@ -56,7 +54,11 @@ export default function CalculatorScreen() {
       <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
         {/* Display Area - Fixed height, not flexible */}
         <View style={styles.displayArea}>
-          <CalculatorDisplay result={display || "0"} useBangla={useBangla} />
+          <CalculatorDisplay
+            result={display || "0"}
+            lastExpression={lastExpression}
+            useBangla={useBangla}
+          />
         </View>
 
         {/* Keypad */}
@@ -67,6 +69,7 @@ export default function CalculatorScreen() {
           onBackspace={backspace}
           onPercent={handlePercent}
           onEquals={calculate}
+          onToggleLanguage={() => setUseBangla((p) => !p)}
           useBangla={useBangla}
         />
       </View>

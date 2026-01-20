@@ -24,6 +24,13 @@ import {
   DateAddSubtractResult,
   DateDifferenceResult,
 } from "@/src/utils/dateCalculations";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from "react-native-reanimated";
 import { StyleSheet, UnistylesRuntime } from "react-native-unistyles";
 
 export default function DateToolScreen() {
@@ -56,6 +63,23 @@ export default function DateToolScreen() {
   const [showAddSubResult, setShowAddSubResult] = useState(false);
   const [addSubResult, setAddSubResult] =
     useState<DateAddSubtractResult | null>(null);
+
+  // Animation State
+  const translationX = useSharedValue(0);
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateX: translationX.value }],
+    };
+  });
+
+  const handleShake = () => {
+    translationX.value = withSequence(
+      withTiming(-10, { duration: 50 }),
+      withRepeat(withTiming(10, { duration: 100 }), 3, true),
+      withTiming(0, { duration: 50 }),
+    );
+  };
 
   // Date picker state
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -123,14 +147,14 @@ export default function DateToolScreen() {
   return (
     <SafeAreaView
       style={[styles.container, { backgroundColor: theme.colors.background }]}
-      edges={["left", "right", "bottom"]}
+      edges={["left", "right"]}
     >
       {/* Header */}
       <Header
         title="তারিখের ব্যবধান"
         leftIcon={
-          <Pressable onPress={() => router.back()} style={styles.headerButton}>
-            <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
+          <Pressable style={styles.headerButton}>
+            <Ionicons name="calendar" size={24} color="#FFFFFF" />
           </Pressable>
         }
       />
@@ -183,23 +207,28 @@ export default function DateToolScreen() {
                 />
               </View>
 
-              <Pressable
-                onPress={handleCalculateDifference}
-                style={({ pressed }) =>
-                  [
-                    styles.calculateButton,
-                    pressed && styles.buttonPressed,
-                  ] as any
-                }
-              >
-                <ThemedText
-                  weight="bold"
-                  size="md"
-                  style={styles.calculateButtonText}
+              <Animated.View style={animatedStyle}>
+                <Pressable
+                  onPress={() => {
+                    handleShake();
+                    handleCalculateDifference();
+                  }}
+                  style={({ pressed }) =>
+                    [
+                      styles.calculateButton,
+                      pressed && styles.buttonPressed,
+                    ] as any
+                  }
                 >
-                  ব্যবধান হিসাব করুন
-                </ThemedText>
-              </Pressable>
+                  <ThemedText
+                    weight="bold"
+                    size="md"
+                    style={styles.calculateButtonText}
+                  >
+                    ব্যবধান হিসাব করুন
+                  </ThemedText>
+                </Pressable>
+              </Animated.View>
 
               {showDiffResult && diffResult && (
                 <ResultCard result={diffResult} />
@@ -241,23 +270,28 @@ export default function DateToolScreen() {
                 />
               </View>
 
-              <Pressable
-                onPress={handleCalculateAddSubtract}
-                style={({ pressed }) =>
-                  [
-                    styles.calculateButton,
-                    pressed && styles.buttonPressed,
-                  ] as any
-                }
-              >
-                <ThemedText
-                  weight="bold"
-                  size="md"
-                  style={styles.calculateButtonText}
+              <Animated.View style={animatedStyle}>
+                <Pressable
+                  onPress={() => {
+                    handleShake();
+                    handleCalculateAddSubtract();
+                  }}
+                  style={({ pressed }) =>
+                    [
+                      styles.calculateButton,
+                      pressed && styles.buttonPressed,
+                    ] as any
+                  }
                 >
-                  {isSubtract ? "বিয়োগ করুন" : "যোগ করুন"}
-                </ThemedText>
-              </Pressable>
+                  <ThemedText
+                    weight="bold"
+                    size="md"
+                    style={styles.calculateButtonText}
+                  >
+                    {isSubtract ? "বিয়োগ করুন" : "যোগ করুন"}
+                  </ThemedText>
+                </Pressable>
+              </Animated.View>
 
               {showAddSubResult && addSubResult && (
                 <AddSubtractResultCard

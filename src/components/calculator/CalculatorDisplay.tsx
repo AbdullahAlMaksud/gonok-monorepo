@@ -9,6 +9,7 @@ import { ThemedText } from "../common/ThemedText";
 
 interface CalculatorDisplayProps {
   result: string;
+  lastExpression?: string;
   useBangla?: boolean;
 }
 
@@ -48,12 +49,22 @@ function formatResult(result: string, useBangla: boolean): string {
 
 export function CalculatorDisplay({
   result,
+  lastExpression,
   useBangla = false,
 }: CalculatorDisplayProps) {
   const displayResult = formatResult(result, useBangla) || "0";
+  // Format the expression too (convert digits if useBangla is true)
+  const displayExpression = useBangla && lastExpression
+    ? lastExpression.replace(/\d/g, (d) => toBanglaDigits(parseInt(d)))
+    : lastExpression;
 
   return (
     <View style={styles.container}>
+      {!!displayExpression && (
+        <ThemedText style={styles.expression}>
+          {displayExpression}
+        </ThemedText>
+      )}
       <ThemedText weight="bold" style={styles.result}>
         {displayResult}
       </ThemedText>
@@ -67,6 +78,11 @@ const styles = StyleSheet.create((theme) => ({
     paddingVertical: theme.spacing[4],
     alignItems: "flex-end",
     justifyContent: "center",
+  },
+  expression: {
+    color: theme.colors.textMuted,
+    fontSize: 24,
+    marginBottom: theme.spacing[1],
   },
   result: {
     color: theme.colors.textPrimary,

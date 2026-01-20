@@ -8,6 +8,7 @@ import { evaluateExpression, formatResult } from "../utils/math";
 interface CalculatorState {
   display: string;
   history: string[]; // Last 5 calculations
+  lastExpression?: string;
   isResult: boolean; // Is the current display a result? (auto-clear on next input)
 
   // Actions
@@ -38,7 +39,7 @@ export const useCalculatorStore = create<CalculatorState>((set, get) => ({
     }
   },
 
-  clear: () => set({ display: "", isResult: false }),
+  clear: () => set({ display: "", isResult: false, lastExpression: "" }),
 
   backspace: () =>
     set((state) => ({
@@ -58,6 +59,7 @@ export const useCalculatorStore = create<CalculatorState>((set, get) => ({
 
     set({
       display: formatted,
+      lastExpression: display,
       history: newHistory,
       isResult: true,
     });

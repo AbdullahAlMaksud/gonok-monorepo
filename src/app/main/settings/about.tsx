@@ -33,6 +33,34 @@ export default function AboutScreen() {
         >
           বাংলা ক্যালেন্ডার, ক্যালকুলেটর এবং ইউনিট রূপান্তরকারী।
         </ThemedText>
+
+        {/* Creator Info */}
+        <View style={{ marginTop: 32, alignItems: "center" }}>
+          <ThemedText size="sm" style={{ color: theme.colors.textSecondary }}>
+            তৈরি করেছেন
+          </ThemedText>
+          <ThemedText size="md" weight="bold" style={{ marginTop: 4 }}>
+            আব্দুল্লাহ আল মাকসুদ
+          </ThemedText>
+          <ThemedText
+            size="sm"
+            style={{ marginTop: 4, color: theme.colors.primary }}
+          >
+            abdullah.al.maksud@outlook.com
+          </ThemedText>
+        </View>
+
+        {/* Copyright */}
+        <ThemedText
+          size="xs"
+          style={{
+            marginTop: 32,
+            color: theme.colors.textMuted,
+            textAlign: "center",
+          }}
+        >
+          © ২০২৬ গণক অ্যাপ। সর্বস্বত্ব সংরক্ষিত।
+        </ThemedText>
       </View>
     </SafeAreaView>
   );
