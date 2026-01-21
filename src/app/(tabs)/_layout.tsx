@@ -65,7 +65,7 @@ export default function TabLayout() {
         <Tabs.Screen
           name="date-tool"
           options={{
-            title: "তারিখ গণক",
+            title: "গণক",
             tabBarIcon: ({ color, size }) => (
               <TabIcon name="calendar" color={color} size={size} />
             ),
@@ -83,7 +83,7 @@ export default function TabLayout() {
         <Tabs.Screen
           name="unit-converter"
           options={{
-            title: "ইউনিট",
+            title: "কনভার্টার",
             tabBarIcon: ({ color, size }) => (
               <TabIcon name="swap-horizontal" color={color} size={size} />
             ),

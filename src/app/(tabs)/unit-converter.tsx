@@ -191,7 +191,7 @@ export default function UnitConverterScreen() {
             onPress={() => router.push("/")}
             style={styles.headerButton}
           >
-            <Ionicons name="chevron-back" size={24} color="#FFFFFF" />
+            <Ionicons name="swap-horizontal" size={24} color="#FFFFFF" />
           </Pressable>
         }
       />
