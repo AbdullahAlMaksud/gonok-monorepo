@@ -134,7 +134,7 @@ export default function CalendarScreen() {
   return (
     <SafeAreaView
       style={[styles.container, { backgroundColor: theme.colors.background }]}
-      edges={["left", "right", "bottom"]}
+      edges={["left", "right"]}
     >
       {/* App Header */}
       <Header

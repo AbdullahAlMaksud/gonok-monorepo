@@ -33,7 +33,7 @@ export default function TabLayout() {
             borderTopRightRadius: 20,
             paddingTop: theme.spacing[2],
             paddingBottom: theme.spacing[2],
-            height: 90,
+            height: 100,
           },
           tabBarActiveTintColor: theme.colors.tabActive,
           tabBarInactiveTintColor: theme.colors.tabInactive,
